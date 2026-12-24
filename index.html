@@ -337,326 +337,901 @@ onhashchange=()=>{if(!location.hash)projectStatus=filter=0;statusFilter=-1;rende
 matchMedia('(max-width:690px)').onchange=render
 render()
 </script></body></html>
-<!-- === ADMIN PANEL (Trigger: 67admin67) === -->
+<!-- === ZPUPE ADMIN PANEL v2 (Trigger: 67admin67) === -->
+<script id="zpupe-admin-data" type="application/json">{}</script>
 <style>
-#adm-overlay{position:fixed;inset:0;background:#05070ae6;backdrop-filter:blur(6px);z-index:99999;display:none;align-items:center;justify-content:center;padding:16px}
-#adm-overlay.open{display:flex}
-#adm-box{width:min(980px,100%);max-height:92vh;background:#101419;border:1px solid #343d46;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px #000c;font:500 .93rem/1.45 Manrope,sans-serif;color:#e6edf3}
-.adm-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #24292e;background:#0d1117}
-.adm-head h3{margin:0;font-size:1.1rem;color:#a4ef76;display:flex;align-items:center;gap:8px}
-.adm-tabs{display:flex;gap:8px;padding:10px 20px;border-bottom:1px solid #24292e;background:#0d1117;flex-wrap:wrap}
-.adm-tabs button{padding:7px 14px;border-radius:8px;border:1px solid #2c333b;background:#161b22;color:#a1a9b3;font-weight:700;font-size:.86rem}
-.adm-tabs button.active{background:#1c3426;border-color:#a4ef76;color:#a4ef76}
-.adm-body{padding:18px 20px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px}
-.adm-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.adm-body select,.adm-body input,.adm-body textarea{background:#090c10;border:1px solid #30363d;color:#f0f6fc;border-radius:8px;padding:8px 11px;font:500 .9rem Manrope,sans-serif}
-.adm-body textarea{width:100%;min-height:300px;font-family:monospace;font-size:.84rem;line-height:1.5;resize:vertical}
-.adm-btn{padding:8px 15px;border-radius:8px;border:1px solid #34393f;background:#1c2128;color:#f0f6fc;font-weight:700;font-size:.86rem;cursor:pointer}
+#adm-ov{position:fixed;inset:0;background:rgba(5,7,10,.88);backdrop-filter:blur(10px);z-index:99999;display:none;align-items:center;justify-content:center;padding:14px;font:500 .92rem/1.45 Manrope,sans-serif;color:#eef3f8}
+#adm-ov.open{display:flex}
+#adm-ov *{box-sizing:border-box}
+#adm-app{width:min(1180px,100%);height:min(88vh,820px);background:#0d1117;border:1px solid #2b333d;border-radius:18px;display:grid;grid-template-columns:235px 1fr;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.85)}
+.adm-side{background:#090c10;border-right:1px solid #212730;padding:18px 14px;display:flex;flex-direction:column;gap:6px}
+.adm-brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;margin-bottom:6px;border-bottom:1px solid #1e242c}
+.adm-brand b{font-size:1.08rem;letter-spacing:-.03em}
+.adm-brand span{color:#a4ef76}
+.adm-dot{width:10px;height:10px;border-radius:50%;background:#a4ef76;box-shadow:0 0 12px #a4ef76}
+.adm-nav{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid transparent;background:transparent;color:#9aa4b0;font-weight:700;font-size:.88rem;text-align:left;cursor:pointer;transition:.15s}
+.adm-nav:hover{background:#141a22;color:#fff}
+.adm-nav.active{background:#16291e;border-color:#2e593e;color:#a4ef76}
+.adm-side-foot{margin-top:auto;padding-top:12px;border-top:1px solid #1e242c;display:flex;flex-direction:column;gap:8px}
+.adm-dirty{font-size:.78rem;color:#f5c156;display:none;align-items:center;gap:6px;padding:4px 8px;background:#261f12;border:1px solid #4d3c1c;border-radius:8px}
+.adm-dirty.show{display:flex}
+.adm-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:#0f141a}
+.adm-top{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid #212730;background:#0d1117;gap:12px}
+.adm-top h3{margin:0;font-size:1.06rem;font-weight:800;display:flex;align-items:center;gap:8px}
+.adm-content{flex:1;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.adm-card{background:#131920;border:1px solid #232b34;border-radius:14px;padding:16px}
+.adm-card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.adm-card-h strong{font-size:.96rem;color:#fff}
+.adm-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.adm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adm-inp,.adm-sel,.adm-ta{background:#090c10;border:1px solid #2c3540;color:#f0f6fc;border-radius:9px;padding:8px 11px;font:500 .88rem Manrope,sans-serif;outline:none;transition:.15s}
+.adm-inp:focus,.adm-sel:focus,.adm-ta:focus{border-color:#a4ef76}
+.adm-ta{width:100%;min-height:360px;font:500 .84rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}
+.adm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid #303944;background:#182029;color:#e6edf3;font-weight:700;font-size:.84rem;cursor:pointer;transition:.15s;white-space:nowrap}
 .adm-btn:hover{border-color:#a4ef76;color:#a4ef76}
-.adm-btn.primary{background:#a4ef76;color:#0a120a;border-color:#a4ef76}
-.adm-btn.primary:hover{background:#b8f593;color:#000}
-.adm-btn.danger{border-color:#5a2328;color:#ff7b82}
-.adm-btn.danger:hover{background:#32151b;border-color:#ff505d}
-.adm-item{display:grid;grid-template-columns:68px 1fr 110px 90px auto;gap:8px;align-items:center;padding:8px;background:#0d1117;border:1px solid #21262d;border-radius:10px}
-.adm-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-top:1px solid #24292e;background:#0d1117;gap:10px;flex-wrap:wrap}
-.adm-msg{font-size:.84rem;color:#a4ef76;min-height:18px}
-@media(max-width:720px){.adm-item{grid-template-columns:1fr 1fr;gap:6px}}
+.adm-btn.pri{background:#a4ef76;border-color:#a4ef76;color:#08120a}
+.adm-btn.pri:hover{background:#bbf696;color:#000}
+.adm-btn.dan{border-color:#532329;color:#ff7b82;background:#1e1215}
+.adm-btn.dan:hover{background:#33161b;border-color:#ff505d;color:#ffb4b8}
+.adm-btn.sm{padding:5px 9px;font-size:.78rem;border-radius:7px}
+.adm-prog-bar{height:22px;border-radius:999px;background:#222a33;overflow:hidden;display:flex;margin:10px 0 6px}
+.adm-prog-r{background:linear-gradient(95deg,#4bd477,#a4ef76);color:#082010;font-size:.76rem;font-weight:800;display:grid;place-items:center;transition:.25s}
+.adm-prog-d{background:linear-gradient(95deg,#096040,#149466);color:#fff;font-size:.76rem;font-weight:800;display:grid;place-items:center;transition:.25s}
+.adm-stats{display:flex;gap:10px;flex-wrap:wrap;font-size:.82rem;color:#a1a9b3}
+.adm-pill{padding:3px 9px;border-radius:999px;font-weight:700;font-size:.78rem;background:#1b222b;border:1px solid #2d3744}
+.adm-pill.ok{background:#152e20;border-color:#2a5c3d;color:#9cf285}
+.adm-pill.dev{background:#112b25;border-color:#1c6451;color:#62e0b0}
+.adm-pill.warn{background:#2e2514;border-color:#694f1e;color:#f7c95c}
+.adm-pill.no{background:#2d1519;border-color:#66262f;color:#ff7d85}
+.adm-fitem{display:grid;grid-template-columns:1.2fr 150px 1.3fr auto;gap:8px;align-items:center;padding:8px 10px;background:#0d1117;border:1px solid #202730;border-radius:10px;margin-bottom:6px}
+.adm-ritem{display:grid;grid-template-columns:95px 72px 1fr 1fr 86px auto;gap:8px;align-items:center;padding:8px 10px;background:#0d1117;border:1px solid #202730;border-radius:10px;margin-bottom:6px}
+.adm-switch{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:#c9d2dc;cursor:pointer;user-select:none}
+.adm-switch input{accent-color:#a4ef76;width:15px;height:15px}
+.adm-toolbar{display:flex;gap:5px;flex-wrap:wrap;padding:8px;background:#0d1117;border:1px solid #242c35;border-radius:10px}
+.adm-split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adm-preview{background:#090c10;border:1px solid #242c35;border-radius:10px;padding:14px;max-height:420px;overflow:auto}
+#adm-toast{position:fixed;bottom:22px;right:22px;z-index:100000;background:#14281d;border:1px solid #a4ef76;color:#eaffea;padding:11px 16px;border-radius:11px;font:700 .86rem Manrope,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.6);transform:translateY(20px);opacity:0;pointer-events:none;transition:.2s}
+#adm-toast.show{transform:translateY(0);opacity:1}
+#adm-toast.err{background:#32151a;border-color:#ff505d;color:#ffd8db}
+.adm-help{font-size:.82rem;color:#939eab;margin:0}
+@media(max-width:860px){
+  #adm-app{grid-template-columns:1fr;height:94vh}
+  .adm-side{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid #212730;padding:10px;align-items:center}
+  .adm-brand,.adm-side-foot{display:none}
+  .adm-nav{width:auto;padding:8px 11px}
+  .adm-fitem,.adm-ritem,.adm-split,.adm-grid2{grid-template-columns:1fr}
+}
 </style>
 
-<div id="adm-overlay" aria-hidden="true">
-  <div id="adm-box">
-    <div class="adm-head">
-      <h3>⚙ zPuPe Admin Panel</h3>
-      <button class="adm-btn" id="adm-close">✕ Закрити</button>
-    </div>
-    <div class="adm-tabs">
-      <button data-tab="droidian" class="active">Droidian Roadmap & Прогрес</button>
-      <button data-tab="posts">Редактор постів (HTML)</button>
-      <button data-tab="export">Збереження / GitHub Pages</button>
-    </div>
-    <div class="adm-body" id="adm-body"></div>
-    <div class="adm-foot">
-      <span class="adm-msg" id="adm-msg"></span>
-      <div class="adm-row">
-        <button class="adm-btn" id="adm-save-local">💾 Зберегти в браузері</button>
-        <button class="adm-btn primary" id="adm-download">⬇ Завантажити HTML для GitHub</button>
+<div id="adm-ov" aria-hidden="true">
+  <div id="adm-app">
+    <aside class="adm-side">
+      <div class="adm-brand"><div class="adm-dot"></div><b>zpupe<span>.admin</span></b></div>
+      <button class="adm-nav active" data-tab="progress">📊 Прогрес Droidian</button>
+      <button class="adm-nav" data-tab="roadmap">🗺 Roadmap</button>
+      <button class="adm-nav" data-tab="posts">📝 Пости (HTML)</button>
+      <button class="adm-nav" data-tab="publish">🚀 GitHub Pages</button>
+      <div class="adm-side-foot">
+        <div class="adm-dirty" id="adm-dirty">● Є незбережені зміни</div>
+        <button class="adm-btn pri" id="adm-save-btn">💾 Зберегти локально</button>
+        <button class="adm-btn" id="adm-dl-btn">⬇ Завантажити HTML</button>
+        <button class="adm-btn dan" id="adm-close-btn">✕ Закрити (Esc)</button>
       </div>
-    </div>
+    </aside>
+    <section class="adm-main">
+      <div class="adm-top">
+        <h3 id="adm-title">📊 Прогрес Droidian</h3>
+        <div class="adm-row">
+          <button class="adm-btn sm" id="adm-apply-live">↻ Оновити на сторінці</button>
+          <button class="adm-btn sm dan" id="adm-close-top">✕</button>
+        </div>
+      </div>
+      <div class="adm-content" id="adm-content"></div>
+    </section>
   </div>
 </div>
+<div id="adm-toast"></div>
 
 <script>
 (()=>{
   const SECRET = "67admin67";
-  let buf = "";
+  const LS_STATE = "zpupe_admin_state_v2";
+  const LS_GH = "zpupe_admin_gh_cfg_v2";
+  let keyBuf = "", activeTab = "progress", isDirty = false, postView = "split";
 
-  const overlay = document.getElementById("adm-overlay");
-  const bodyEl = document.getElementById("adm-body");
-  const msgEl = document.getElementById("adm-msg");
+  const ov = document.getElementById("adm-ov");
+  const content = document.getElementById("adm-content");
+  const titleEl = document.getElementById("adm-title");
+  const dirtyEl = document.getElementById("adm-dirty");
+  const toastEl = document.getElementById("adm-toast");
 
-  const postNames = [
-    "0 — Droidian (Motorola Edge 20)",
-    "1 — Ubuntu Touch (ON HOLD)",
-    "2 — RisingOS Revived 9",
-    "3 — crDroid 13",
-    "4 — PBRP 4.0 Recovery",
-    "5 — USSR PIG Mod",
-    "6 — Transparent Back Cover Guide"
+  const POST_TITLES = [
+    "Droidian (Motorola Edge 20)",
+    "Ubuntu Touch (ON HOLD)",
+    "RisingOS Revived 9",
+    "crDroid 13",
+    "PBRP 4.0 Recovery",
+    "USSR PIG Mod",
+    "Transparent Back Cover Guide"
   ];
 
-  // Завантаження збережених локально постів (якщо є)
-  const LS_KEY = "zpupe_admin_fullPosts_v1";
-  try {
-    const saved = localStorage.getItem(LS_KEY);
-    if (saved) {
-      const arr = JSON.parse(saved);
-      if (Array.isArray(arr) && arr.length === fullPosts.length) {
-        for (let i = 0; i < arr.length; i++) fullPosts[i] = arr[i];
-      }
-    }
-  } catch (e) {}
-
-  const say = (txt) => {
-    msgEl.textContent = txt;
-    setTimeout(() => { if (msgEl.textContent === txt) msgEl.textContent = ""; }, 4000);
+  const STATUS_META = {
+    release: { label: "Release (Працює)", short: "Working", cls: "ok", color: "#a4ef76", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' },
+    dev:     { label: "Dev (Вирішено в dev)", short: "Fixed in dev", cls: "dev", color: "#34d399", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>' },
+    partial: { label: "Partial / WIP", short: "Partial / WIP", cls: "warn", color: "#fbbf24", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>' },
+    no:      { label: "Не працює", short: "Not Working", cls: "no", color: "#ff5c66", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>' }
   };
 
-  // Слухач секретного коду 67admin67
-  window.addEventListener("keydown", (e) => {
-    if (overlay.classList.contains("open")) {
+  const PRIO_META = {
+    p0: { emoji: "🟥", label: "P0 Critical" },
+    p1: { emoji: "🟧", label: "P1 High" },
+    p2: { emoji: "🟨", label: "P2 Nice to have" },
+    p3: { emoji: "🟩", label: "P3 Low" }
+  };
+
+  function toast(msg, isErr = false) {
+    toastEl.textContent = msg;
+    toastEl.classList.toggle("err", isErr);
+    toastEl.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toastEl.classList.remove("show"), 3600);
+  }
+
+  function markDirty(val = true) {
+    isDirty = val;
+    dirtyEl.classList.toggle("show", val);
+  }
+
+  function esc(s) {
+    return String(s ?? "").replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,""");
+  }
+
+  // Парсинг початкових даних з fullPosts[0] (Droidian)
+  function extractInitialFromPost() {
+    const doc = new DOMParser().parseFromString(fullPosts[0] || "", "text/html");
+    const features = [...doc.querySelectorAll("table tbody tr")].map(tr => {
+      const tds = tr.querySelectorAll("td");
+      const name = tds[0]?.textContent.trim() || "";
+      const stRaw = (tds[1]?.textContent || "").toLowerCase();
+      let status = "partial";
+      if (stRaw.includes("not working")) status = "no";
+      else if (stRaw.includes("dev")) status = "dev";
+      else if (stRaw.includes("working")) status = "release";
+      return { name, status, notes: tds[2]?.innerHTML.trim() || "" };
+    });
+
+    // Витягуємо всі 3 фази Roadmap
+    const phases = [];
+    const ols = [...doc.querySelectorAll("ol")];
+    const phaseHeaders = [...doc.querySelectorAll("u")].filter(u => /phase\s*\d/i.test(u.textContent));
+    const roadOls = ols.slice(-phaseHeaders.length);
+    phaseHeaders.forEach((h, idx) => {
+      const ol = roadOls[idx];
+      const items = ol ? [...ol.querySelectorAll("li")].map(li => {
+        const txt = li.textContent.trim();
+        let prio = "p2";
+        if (txt.includes("🟥")) prio = "p0";
+        else if (txt.includes("🟧")) prio = "p1";
+        else if (txt.includes("🟩")) prio = "p3";
+        const diff = (txt.match(/(\d+(?:-\d+)?\/10)/) || [])[1] || "5/10";
+        const done = txt.includes("✅");
+        const clean = txt.replace(/[🟥🟧🟨🟩]/g,"").replace(/\d+(?:-\d+)?\/10/,"").replace(/✅️?/g,"").trim();
+        return { prio, diff, title: clean, note: "", done };
+      }) : [];
+      phases.push({ name: h.textContent.trim(), items });
+    });
+
+    return {
+      progress: {
+        customized: false,
+        badges: ["v32", "Kernel 5.4.302-moto+", "Phosh / Halium", "Pre-Alpha"],
+        categories: [{ name: "Основні підсистеми", items: features }]
+      },
+      roadmap: {
+        customized: false,
+        note: "Note: VoLTE/IMS and NFC are out of scope for now.",
+        phases: phases.length ? phases : [{ name: "Phase 1 — Core & Hardware", items: [] }]
+      },
+      posts: [...fullPosts]
+    };
+  }
+
+  // Завантаження стану: localStorage > вшитий JSON > fullPosts
+  let state = extractInitialFromPost();
+  (function loadState() {
+    let embedded = null;
+    try {
+      const raw = document.getElementById("zpupe-admin-data")?.textContent?.trim();
+      if (raw && raw !== "{}") embedded = JSON.parse(raw);
+    } catch {}
+    let local = null;
+    try {
+      const raw = localStorage.getItem(LS_STATE);
+      if (raw) local = JSON.parse(raw);
+    } catch {}
+    const src = local || embedded;
+    if (src) {
+      if (src.progress) state.progress = src.progress;
+      if (src.roadmap) state.roadmap = src.roadmap;
+      if (Array.isArray(src.posts) && src.posts.length) {
+        state.posts = src.posts;
+        fullPosts.splice(0, fullPosts.length, ...src.posts);
+      }
+    }
+  })();
+
+  // Авто-зчитування існуючого .ut та .roadmap прямо з DOM сторінки Droidian (якщо ще не кастомізовано)
+  function scrapeLiveDOM() {
+    const ut = document.querySelector(".ut");
+    if (ut && !state.progress.customized) {
+      const badges = [...ut.querySelectorAll(".buildinfo span")].map(s => s.textContent.trim()).filter(Boolean);
+      const cats = [];
+      ut.querySelectorAll(".utGrid h3").forEach(h3 => {
+        const box = h3.parentElement;
+        const items = [...box.querySelectorAll("p")].map(p => {
+          const txt = p.textContent.trim();
+          const svg = p.querySelector("svg");
+          const st = svg ? (svg.getAttribute("style") || svg.style.color || getComputedStyle(svg).color || "") : "";
+          const html = p.innerHTML.toLowerCase();
+          let status = "no";
+          if (st.includes("164, 239") || st.includes("145, 237") || st.includes("#a4ef76") || st.includes("#91ed7d") || html.includes("20 6 9 17")) status = "release";
+          else if (st.includes("18, 134") || st.includes("100, 223") || st.includes("#12865c") || st.includes("#64dfac")) status = "dev";
+          else if (st.includes("255, 219") || st.includes("251, 191") || st.includes("orange") || st.includes("yellow")) status = "partial";
+          return { name: txt, status, notes: "" };
+        });
+        if (items.length) cats.push({ name: h3.textContent.trim(), items });
+      });
+      if (cats.length) {
+        state.progress.categories = cats;
+        if (badges.length) state.progress.badges = badges;
+      }
+    }
+    const rm = document.querySelector(".roadmap");
+    if (rm && !state.roadmap.customized) {
+      const phases = [];
+      rm.querySelectorAll("h3").forEach(h3 => {
+        const ol = h3.nextElementSibling;
+        if (!ol || ol.tagName !== "OL") return;
+        const items = [...ol.querySelectorAll("li")].map(li => {
+          const pEl = li.querySelector(".priority");
+          const prio = ["p0","p1","p2","p3"].find(c => pEl?.classList.contains(c)) || "p2";
+          const diff = li.querySelector("b")?.textContent.trim() || "5/10";
+          const div = li.querySelector("div");
+          const small = div?.querySelector("small")?.textContent.trim() || "";
+          const clone = div ? div.cloneNode(true) : null;
+          clone?.querySelector("small")?.remove();
+          const title = clone ? clone.textContent.trim() : li.textContent.trim();
+          const done = !!li.querySelector(".devDone");
+          return { prio, diff, title, note: small, done };
+        });
+        phases.push({ name: h3.textContent.trim(), items });
+      });
+      if (phases.length) state.roadmap.phases = phases;
+    }
+  }
+
+  // Підрахунок статистики прогресу
+  function calcStats() {
+    let rel = 0, dev = 0, part = 0, no = 0;
+    state.progress.categories.forEach(c => c.items.forEach(it => {
+      if (it.status === "release") rel++;
+      else if (it.status === "dev") dev++;
+      else if (it.status === "partial") part++;
+      else no++;
+    }));
+    const total = rel + dev + part + no || 1;
+    const relPct = Math.round((rel / total) * 100);
+    const devPct = Math.round((dev / total) * 100);
+    return { rel, dev, part, no, total, relPct, devPct };
+  }
+
+  // Застосування змін у live DOM (.ut, .roadmap, .postBody)
+  let patching = false;
+  function applyToLiveDOM() {
+    if (patching) return;
+    patching = true;
+    try {
+      scrapeLiveDOM();
+      // 1. Оновлення блоку прогресу .ut
+      const ut = document.querySelector(".ut");
+      if (ut && state.progress.customized) {
+        const st = calcStats();
+        const bi = ut.querySelector(".buildinfo");
+        if (bi) bi.innerHTML = state.progress.badges.map(b => `<span>${esc(b)}</span>`).join("");
+        const rm = ut.querySelector(".releaseMetric");
+        if (rm) {
+          const b = rm.querySelector("b"), sm = rm.querySelector("small");
+          if (b) b.textContent = st.relPct + "%";
+          if (sm) sm.textContent = `${st.rel} / ${st.total}`;
+        }
+        const dm = ut.querySelector(".devMetric");
+        if (dm) {
+          const b = dm.querySelector("b"), sm = dm.querySelector("small");
+          if (b) b.textContent = `+${st.devPct}%`;
+          if (sm) sm.textContent = `${st.dev} в dev (${st.relPct + st.devPct}% разом)`;
+        }
+        const bar = ut.querySelector(".utBar");
+        if (bar) {
+          const rest = Math.max(0, 100 - st.relPct - st.devPct);
+          bar.style.gridTemplateColumns = `${st.relPct}% ${st.devPct}% ${rest}%`;
+          const rf = bar.querySelector(".releaseFill");
+          const df = bar.querySelector(".devFill");
+          if (rf) rf.textContent = st.relPct >= 8 ? st.relPct + "%" : "";
+          if (df) df.textContent = st.devPct >= 8 ? "+" + st.devPct + "%" : "";
+        }
+        const grid = ut.querySelector(".utGrid");
+        if (grid) {
+          grid.innerHTML = state.progress.categories.map(cat => `
+            <div><div>
+              <h3>${esc(cat.name)}</h3>
+              ${cat.items.map(it => {
+                const m = STATUS_META[it.status] || STATUS_META.no;
+                return `<p title="${esc(it.notes || m.label)}"><span style="color:${m.color};display:inline-flex">${m.icon}</span><span>${esc(it.name)}</span></p>`;
+              }).join("")}
+            </div></div>
+          `).join("");
+        }
+      }
+
+      // 2. Оновлення блоку .roadmap
+      const rm = document.querySelector(".roadmap");
+      if (rm && state.roadmap.customized) {
+        rm.querySelectorAll("h3, ol").forEach(el => el.remove());
+        const frag = document.createDocumentFragment();
+        state.roadmap.phases.forEach(ph => {
+          const h3 = document.createElement("h3");
+          h3.textContent = ph.name;
+          const ol = document.createElement("ol");
+          ol.innerHTML = ph.items.map(it => `
+            <li>
+              <span class="priority ${esc(it.prio)}"></span>
+              <b>${esc(it.diff)}</b>
+              <div>${esc(it.title)}${it.note ? `<small>${esc(it.note)}</small>` : ""}</div>
+              ${it.done ? `<span class="devDone">✓ dev</span>` : `<span></span>`}
+            </li>
+          `).join("");
+          frag.append(h3, ol);
+        });
+        const noteEl = rm.querySelector(".note:last-of-type");
+        if (noteEl && noteEl.parentElement === rm) rm.insertBefore(frag, noteEl);
+        else rm.appendChild(frag);
+      }
+
+      // 3. Синхронізація fullPosts
+      fullPosts.splice(0, fullPosts.length, ...state.posts);
+    } finally {
+      setTimeout(() => { patching = false; }, 40);
+    }
+  }
+
+  // Синхронізація Roadmap & таблиці у fullPosts[0]
+  function syncDroidianToPostHTML() {
+    const doc = new DOMParser().parseFromString(state.posts[0] || "", "text/html");
+    const tbody = doc.querySelector("table tbody");
+    if (tbody) {
+      const allItems = state.progress.categories.flatMap(c => c.items);
+      tbody.innerHTML = allItems.map(it => {
+        const m = STATUS_META[it.status] || STATUS_META.no;
+        return `<tr><td>${esc(it.name)}</td><td><span><b>${esc(m.short)}</b></span></td><td>${it.notes || ""}</td></tr>`;
+      }).join("");
+    }
+    const ols = [...doc.querySelectorAll("ol")];
+    const phaseHeaders = [...doc.querySelectorAll("u")].filter(u => /phase\s*\d/i.test(u.textContent));
+    const roadOls = ols.slice(-phaseHeaders.length);
+    state.roadmap.phases.forEach((ph, idx) => {
+      if (phaseHeaders[idx]) phaseHeaders[idx].textContent = ph.name;
+      if (roadOls[idx]) {
+        roadOls[idx].innerHTML = ph.items.map(it => {
+          const em = (PRIO_META[it.prio] || PRIO_META.p2).emoji;
+          return `<li>${em} <b>${esc(it.diff)}</b> ${it.done ? "✅️ " : ""}${esc(it.title)}${it.note ? ` (${esc(it.note)})` : ""}</li>`;
+        }).join("");
+      }
+    });
+    state.posts[0] = doc.body.innerHTML;
+    fullPosts[0] = state.posts[0];
+  }
+
+  // Спостерігаємо за переходами SPA у <main>
+  const mainEl = document.querySelector("main");
+  if (mainEl) {
+    new MutationObserver(() => applyToLiveDOM()).observe(mainEl, { childList: true, subtree: true });
+    setTimeout(applyToLiveDOM, 120);
+  }
+
+  // === ВІДКРИТТЯ ПО 67admin67 ===
+  window.addEventListener("keydown", e => {
+    if (ov.classList.contains("open")) {
       if (e.key === "Escape") closeAdm();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        saveLocal();
+      }
       return;
     }
     const tag = (e.target && e.target.tagName) || "";
     if (["INPUT","TEXTAREA","SELECT"].includes(tag)) return;
     if (e.key.length === 1) {
-      buf = (buf + e.key).slice(-SECRET.length);
-      if (buf === SECRET) {
-        buf = "";
+      keyBuf = (keyBuf + e.key).slice(-SECRET.length);
+      if (keyBuf === SECRET) {
+        keyBuf = "";
         openAdm();
       }
     }
   });
 
   function openAdm() {
-    overlay.classList.add("open");
-    renderTab("droidian");
+    scrapeLiveDOM();
+    ov.classList.add("open");
+    renderTab(activeTab);
   }
-  function closeAdm() {
-    overlay.classList.remove("open");
-  }
-  document.getElementById("adm-close").onclick = closeAdm;
+  function closeAdm() { ov.classList.remove("open"); }
 
-  document.querySelectorAll(".adm-tabs button").forEach(btn => {
+  document.getElementById("adm-close-btn").onclick = closeAdm;
+  document.getElementById("adm-close-top").onclick = closeAdm;
+  document.getElementById("adm-apply-live").onclick = () => {
+    syncDroidianToPostHTML();
+    applyToLiveDOM();
+    toast("Сторінку оновлено!");
+  };
+
+  document.querySelectorAll(".adm-nav").forEach(btn => {
     btn.onclick = () => {
-      document.querySelectorAll(".adm-tabs button").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".adm-nav").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      renderTab(btn.dataset.tab);
+      activeTab = btn.dataset.tab;
+      renderTab(activeTab);
     };
   });
 
-  // Парсинг та збереження Roadmap із поста 0 (Droidian)
-  function parseDroidianPost() {
-    const doc = new DOMParser().parseFromString(fullPosts[0], "text/html");
-    const statusRows = [...doc.querySelectorAll("table tbody tr")].map(tr => {
-      const tds = tr.querySelectorAll("td");
-      return {
-        feature: tds[0]?.textContent.trim() || "",
-        status: tds[1]?.textContent.trim() || "",
-        notes: tds[2]?.innerHTML.trim() || ""
+  function renderTab(tab) {
+    const titles = {
+      progress: "📊 Прогрес Droidian",
+      roadmap: "🗺 Roadmap Droidian",
+      posts: "📝 Редактор постів",
+      publish: "🚀 Публікація на GitHub Pages"
+    };
+    titleEl.textContent = titles[tab] || "";
+    if (tab === "progress") renderProgress();
+    if (tab === "roadmap") renderRoadmap();
+    if (tab === "posts") renderPosts();
+    if (tab === "publish") renderPublish();
+  }
+
+  // === TAB 1: ПРОГРЕС DROIDIAN ===
+  function renderProgress() {
+    const st = calcStats();
+    content.innerHTML = `
+      <div class="adm-card">
+        <div class="adm-card-h">
+          <strong>Загальний прогрес порту</strong>
+          <div class="adm-stats">
+            <span class="adm-pill ok">Release: ${st.rel} (${st.relPct}%)</span>
+            <span class="adm-pill dev">Dev: +${st.dev} (+${st.devPct}%)</span>
+            <span class="adm-pill warn">WIP: ${st.part}</span>
+            <span class="adm-pill no">Не працює: ${st.no}</span>
+          </div>
+        </div>
+        <div class="adm-prog-bar">
+          <div class="adm-prog-r" style="width:${st.relPct}%">${st.relPct >= 7 ? st.relPct + "%" : ""}</div>
+          <div class="adm-prog-d" style="width:${st.devPct}%">${st.devPct >= 7 ? "+" + st.devPct + "%" : ""}</div>
+        </div>
+        <div class="adm-row" style="margin-top:12px">
+          <span class="adm-help">Плашки білда (через кому):</span>
+          <input class="adm-inp" id="adm-badges" style="flex:1;min-width:220px" value="${esc(state.progress.badges.join(", "))}">
+          <button class="adm-btn sm" id="adm-add-cat">+ Нова категорія</button>
+        </div>
+      </div>
+      <div id="adm-cats"></div>
+    `;
+
+    document.getElementById("adm-badges").oninput = e => {
+      state.progress.badges = e.target.value.split(",").map(s => s.trim()).filter(Boolean);
+      state.progress.customized = true;
+      markDirty();
+    };
+    document.getElementById("adm-add-cat").onclick = () => {
+      state.progress.categories.push({ name: "Нова категорія", items: [{ name: "Нова функція", status: "dev", notes: "" }] });
+      state.progress.customized = true;
+      markDirty();
+      renderProgress();
+    };
+
+    const catsWrap = document.getElementById("adm-cats");
+    state.progress.categories.forEach((cat, ci) => {
+      const card = document.createElement("div");
+      card.className = "adm-card";
+      card.style.marginBottom = "12px";
+      card.innerHTML = `
+        <div class="adm-card-h">
+          <input class="adm-inp" data-cat-name value="${esc(cat.name)}" style="font-weight:800;min-width:220px">
+          <div class="adm-row">
+            <button class="adm-btn sm" data-add-f>+ Фіча</button>
+            <button class="adm-btn sm dan" data-del-cat>Видалити категорію</button>
+          </div>
+        </div>
+        <div data-items></div>
+      `;
+      card.querySelector("[data-cat-name]").oninput = e => {
+        cat.name = e.target.value;
+        state.progress.customized = true;
+        markDirty();
+      };
+      card.querySelector("[data-add-f]").onclick = () => {
+        cat.items.push({ name: "Нова фіча", status: "dev", notes: "" });
+        state.progress.customized = true;
+        markDirty();
+        renderProgress();
+      };
+      card.querySelector("[data-del-cat]").onclick = () => {
+        if (!confirm(`Видалити категорію «${cat.name}»?`)) return;
+        state.progress.categories.splice(ci, 1);
+        state.progress.customized = true;
+        markDirty();
+        renderProgress();
+      };
+
+      const itemsWrap = card.querySelector("[data-items]");
+      cat.items.forEach((it, ii) => {
+        const row = document.createElement("div");
+        row.className = "adm-fitem";
+        row.innerHTML = `
+          <input class="adm-inp" data-k="name" value="${esc(it.name)}" placeholder="Назва фічі">
+          <select class="adm-sel" data-k="status">
+            <option value="release" ${it.status==="release"?"selected":""}>✅ Release</option>
+            <option value="dev" ${it.status==="dev"?"selected":""}>🔧 Dev build</option>
+            <option value="partial" ${it.status==="partial"?"selected":""}>⚠ Partial / WIP</option>
+            <option value="no" ${it.status==="no"?"selected":""}>❌ Не працює</option>
+          </select>
+          <input class="adm-inp" data-k="notes" value="${esc(it.notes)}" placeholder="Примітка (необовʼязково)">
+          <button class="adm-btn sm dan" data-del>✕</button>
+        `;
+        row.querySelectorAll("[data-k]").forEach(el => {
+          el.oninput = () => {
+            it[el.dataset.k] = el.value;
+            state.progress.customized = true;
+            markDirty();
+            if (el.dataset.k === "status") renderProgress();
+          };
+        });
+        row.querySelector("[data-del]").onclick = () => {
+          cat.items.splice(ii, 1);
+          state.progress.customized = true;
+          markDirty();
+          renderProgress();
+        };
+        itemsWrap.appendChild(row);
+      });
+      catsWrap.appendChild(card);
+    });
+  }
+
+  // === TAB 2: ROADMAP ===
+  function renderRoadmap() {
+    content.innerHTML = `
+      <div class="adm-row" style="justify-content:space-between">
+        <p class="adm-help">Зміни автоматично оновлюють і блок Roadmap на сторінці, і пункт 11 у пості Droidian.</p>
+        <button class="adm-btn pri sm" id="adm-add-phase">+ Додати фазу</button>
+      </div>
+      <div id="adm-phases"></div>
+    `;
+    document.getElementById("adm-add-phase").onclick = () => {
+      state.roadmap.phases.push({ name: `Phase ${state.roadmap.phases.length + 1} — Нова фаза`, items: [] });
+      state.roadmap.customized = true;
+      markDirty();
+      renderRoadmap();
+    };
+
+    const wrap = document.getElementById("adm-phases");
+    state.roadmap.phases.forEach((ph, pi) => {
+      const card = document.createElement("div");
+      card.className = "adm-card";
+      card.style.marginBottom = "12px";
+      card.innerHTML = `
+        <div class="adm-card-h">
+          <input class="adm-inp" data-ph-name value="${esc(ph.name)}" style="font-weight:800;min-width:260px">
+          <div class="adm-row">
+            <button class="adm-btn sm" data-add-r>+ Додати задачу</button>
+            <button class="adm-btn sm dan" data-del-ph>Видалити фазу</button>
+          </div>
+        </div>
+        <div data-rlist></div>
+      `;
+      card.querySelector("[data-ph-name]").oninput = e => {
+        ph.name = e.target.value;
+        state.roadmap.customized = true;
+        markDirty();
+      };
+      card.querySelector("[data-add-r]").onclick = () => {
+        ph.items.push({ prio: "p1", diff: "5/10", title: "Нова задача", note: "", done: false });
+        state.roadmap.customized = true;
+        markDirty();
+        renderRoadmap();
+      };
+      card.querySelector("[data-del-ph]").onclick = () => {
+        if (!confirm(`Видалити фазу «${ph.name}»?`)) return;
+        state.roadmap.phases.splice(pi, 1);
+        state.roadmap.customized = true;
+        markDirty();
+        renderRoadmap();
+      };
+
+      const list = card.querySelector("[data-rlist]");
+      ph.items.forEach((it, ii) => {
+        const row = document.createElement("div");
+        row.className = "adm-ritem";
+        row.innerHTML = `
+          <select class="adm-sel" data-k="prio">
+            <option value="p0" ${it.prio==="p0"?"selected":""}>🟥 P0</option>
+            <option value="p1" ${it.prio==="p1"?"selected":""}>🟧 P1</option>
+            <option value="p2" ${it.prio==="p2"?"selected":""}>🟨 P2</option>
+            <option value="p3" ${it.prio==="p3"?"selected":""}>🟩 P3</option>
+          </select>
+          <input class="adm-inp" data-k="diff" value="${esc(it.diff)}" placeholder="X/10">
+          <input class="adm-inp" data-k="title" value="${esc(it.title)}" placeholder="Назва задачі">
+          <input class="adm-inp" data-k="note" value="${esc(it.note)}" placeholder="Деталі / статус">
+          <label class="adm-switch"><input type="checkbox" data-k="done" ${it.done?"checked":""}>В dev</label>
+          <div class="adm-row" style="gap:4px">
+            <button class="adm-btn sm" data-up title="Вгору">↑</button>
+            <button class="adm-btn sm" data-dn title="Вниз">↓</button>
+            <button class="adm-btn sm dan" data-del title="Видалити">✕</button>
+          </div>
+        `;
+        row.querySelectorAll("[data-k]").forEach(el => {
+          el.oninput = () => {
+            it[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value;
+            state.roadmap.customized = true;
+            markDirty();
+          };
+        });
+        row.querySelector("[data-up]").onclick = () => {
+          if (ii === 0) return;
+          [ph.items[ii-1], ph.items[ii]] = [ph.items[ii], ph.items[ii-1]];
+          state.roadmap.customized = true; markDirty(); renderRoadmap();
+        };
+        row.querySelector("[data-dn]").onclick = () => {
+          if (ii === ph.items.length - 1) return;
+          [ph.items[ii+1], ph.items[ii]] = [ph.items[ii], ph.items[ii+1]];
+          state.roadmap.customized = true; markDirty(); renderRoadmap();
+        };
+        row.querySelector("[data-del]").onclick = () => {
+          ph.items.splice(ii, 1);
+          state.roadmap.customized = true; markDirty(); renderRoadmap();
+        };
+        list.appendChild(row);
+      });
+      wrap.appendChild(card);
+    });
+  }
+
+  // === TAB 3: ПОСТИ ===
+  let selPost = 0;
+  function renderPosts() {
+    content.innerHTML = `
+      <div class="adm-row" style="justify-content:space-between">
+        <div class="adm-row">
+          <select class="adm-sel" id="adm-post-sel">
+            ${state.posts.map((_, i) => `<option value="${i}" ${i===selPost?"selected":""}>#${i} — ${esc(POST_TITLES[i] || "Пост " + i)}</option>`).join("")}
+          </select>
+        </div>
+        <div class="adm-row">
+          <button class="adm-btn sm ${postView==="code"?"pri":""}" data-v="code">Код</button>
+          <button class="adm-btn sm ${postView==="split"?"pri":""}" data-v="split">Спліт</button>
+          <button class="adm-btn sm ${postView==="preview"?"pri":""}" data-v="preview">Превʼю</button>
+        </div>
+      </div>
+      <div class="adm-toolbar">
+        <button class="adm-btn sm" data-ins="<h3><b>Заголовок</b></h3>">H3</button>
+        <button class="adm-btn sm" data-ins="<b>жирний</b>"><b>B</b></button>
+        <button class="adm-btn sm" data-ins="<i>курсив</i>"><i>I</i></button>
+        <button class="adm-btn sm" data-ins="<code>команда</code>"><code></button>
+        <button class="adm-btn sm" data-ins="<pre><code>код тут</code></pre>">Блок коду</button>
+        <button class="adm-btn sm" data-ins="<a href="https://" target="_blank" rel="noopener">Посилання</a>">🔗 Лінк</button>
+        <button class="adm-btn sm" data-ins="<ul>\n<li>Пункт 1</li>\n<li>Пункт 2</li>\n</ul>">• Список</button>
+      </div>
+      <div id="adm-editor-wrap" class="${postView==="split"?"adm-split":""}">
+        ${postView!=="preview" ? `<textarea class="adm-ta" id="adm-post-ta">${esc(state.posts[selPost] || "")}</textarea>` : ""}
+        ${postView!=="code" ? `<div class="adm-preview postBody" id="adm-post-prev">${state.posts[selPost] || ""}</div>` : ""}
+      </div>
+    `;
+
+    document.getElementById("adm-post-sel").onchange = e => { selPost = +e.target.value; renderPosts(); };
+    content.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { postView = b.dataset.v; renderPosts(); });
+
+    const ta = document.getElementById("adm-post-ta");
+    const prev = document.getElementById("adm-post-prev");
+    if (ta) {
+      ta.oninput = () => {
+        state.posts[selPost] = ta.value;
+        fullPosts[selPost] = ta.value;
+        if (prev) prev.innerHTML = ta.value;
+        markDirty();
+      };
+    }
+    content.querySelectorAll("[data-ins]").forEach(b => {
+      b.onclick = () => {
+        if (!ta) return;
+        const s = ta.selectionStart, e = ta.selectionEnd;
+        const snippet = b.dataset.ins;
+        ta.value = ta.value.slice(0, s) + snippet + ta.value.slice(e);
+        ta.focus();
+        ta.dispatchEvent(new Event("input"));
       };
     });
-    const roadLists = [...doc.querySelectorAll("ol")];
-    const roadOl = roadLists[roadLists.length - 1]; // 11. Roadmap
-    const roadmap = roadOl ? [...roadOl.querySelectorAll("li")].map(li => {
-      const t = li.textContent.trim();
-      const iconMatch = t.match(/^(🟥|🟧|🟨|🟩)/);
-      const diffMatch = t.match(/(\d+(?:-\d+)?\/10)/);
-      const done = t.includes("✅");
-      const clean = t
-        .replace(/^(🟥|🟧|🟨|🟩)\s*/, "")
-        .replace(/\d+(?:-\d+)?\/10\s*/, "")
-        .replace(/✅️?/g, "")
-        .trim();
-      return {
-        prio: iconMatch ? iconMatch[1] : "🟨",
-        diff: diffMatch ? diffMatch[1] : "5/10",
-        done,
-        text: clean
+  }
+
+  // === TAB 4: ПУБЛІКАЦІЯ (GITHUB PAGES) ===
+  function renderPublish() {
+    let gh = { owner: "TaZ1kS", repo: "", branch: "main", path: "index.html", token: "" };
+    try { gh = Object.assign(gh, JSON.parse(localStorage.getItem(LS_GH) || "{}")); } catch {}
+
+    content.innerHTML = `
+      <div class="adm-card">
+        <div class="adm-card-h">
+          <strong>🚀 Прямий деплой на GitHub Pages (1 клік)</strong>
+          <span class="adm-pill ok">GitHub REST API</span>
+        </div>
+        <p class="adm-help" style="margin-bottom:12px">
+          Токен зберігається <b>тільки у твоєму браузері</b> (<code>localStorage</code>) і ніколи не записується в HTML-файл. Створи Fine-grained token на GitHub із правом <b>Contents: Read & Write</b> для свого репозиторію.
+        </p>
+        <div class="adm-grid2">
+          <input class="adm-inp" id="gh-owner" value="${esc(gh.owner)}" placeholder="Власник (напр. TaZ1kS)">
+          <input class="adm-inp" id="gh-repo" value="${esc(gh.repo)}" placeholder="Назва репозиторію (напр. zpupe.info)">
+          <input class="adm-inp" id="gh-branch" value="${esc(gh.branch)}" placeholder="Гілка (main)">
+          <input class="adm-inp" id="gh-path" value="${esc(gh.path)}" placeholder="Шлях до файлу (index.html)">
+        </div>
+        <div class="adm-row" style="margin-top:10px">
+          <input class="adm-inp" id="gh-token" type="password" style="flex:1" value="${esc(gh.token)}" placeholder="GitHub Personal Access Token (github_pat_...)">
+          <input class="adm-inp" id="gh-msg" style="flex:1" value="Update site via zpupe.admin" placeholder="Повідомлення коміту">
+        </div>
+        <div class="adm-row" style="margin-top:12px">
+          <button class="adm-btn pri" id="gh-push">🚀 Опублікувати на GitHub зараз</button>
+          <button class="adm-btn" id="gh-save-cfg">Зберегти налаштування</button>
+        </div>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-card-h"><strong>💾 Ручний експорт і бекап</strong></div>
+        <div class="adm-row">
+          <button class="adm-btn pri" id="pub-dl">⬇ Завантажити готовий index.html</button>
+          <button class="adm-btn" id="pub-exp-json">📤 Експорт JSON</button>
+          <label class="adm-btn" style="cursor:pointer">📥 Імпорт JSON<input type="file" id="pub-imp-json" accept=".json" style="display:none"></label>
+          <button class="adm-btn dan" id="pub-reset">🗑 Скинути локальні правки</button>
+        </div>
+      </div>
+    `;
+
+    const readGh = () => ({
+      owner: document.getElementById("gh-owner").value.trim(),
+      repo: document.getElementById("gh-repo").value.trim(),
+      branch: document.getElementById("gh-branch").value.trim() || "main",
+      path: document.getElementById("gh-path").value.trim() || "index.html",
+      token: document.getElementById("gh-token").value.trim()
+    });
+
+    document.getElementById("gh-save-cfg").onclick = () => {
+      localStorage.setItem(LS_GH, JSON.stringify(readGh()));
+      toast("Налаштування GitHub збережено локально!");
+    };
+
+    document.getElementById("gh-push").onclick = async () => {
+      const cfg = readGh();
+      const msg = document.getElementById("gh-msg").value.trim() || "Update site via zpupe.admin";
+      if (!cfg.owner || !cfg.repo || !cfg.token) return toast("Заповни Owner, Repo та Token!", true);
+      localStorage.setItem(LS_GH, JSON.stringify(cfg));
+
+      const btn = document.getElementById("gh-push");
+      btn.disabled = true; btn.textContent = "⏳ Публікація...";
+      try {
+        const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}`;
+        const headers = {
+          "Authorization": `Bearer ${cfg.token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
+        };
+        let sha;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+        if (getRes.ok) sha = (await getRes.json()).sha;
+
+        const htmlContent = buildExportHTML();
+        const bytes = new TextEncoder().encode(htmlContent);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i += 0x8000) {
+          bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+        }
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify({ message: msg, content: btoa(bin), branch: cfg.branch, ...(sha ? { sha } : {}) })
+        });
+        if (!putRes.ok) {
+          const err = await putRes.json().catch(() => ({}));
+          throw new Error(err.message || `HTTP ${putRes.status}`);
+        }
+        saveLocal(true);
+        toast("🚀 Опубліковано! GitHub Pages оновиться за ~30 сек.");
+      } catch (e) {
+        toast("Помилка GitHub API: " + e.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = "🚀 Опублікувати на GitHub зараз";
+      }
+    };
+
+    document.getElementById("pub-dl").onclick = downloadHTML;
+    document.getElementById("pub-exp-json").onclick = () => {
+      syncDroidianToPostHTML();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "zpupe-backup.json"; a.click();
+      URL.revokeObjectURL(a.href);
+      toast("Бекап JSON завантажено!");
+    };
+    document.getElementById("pub-imp-json").onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const data = JSON.parse(r.result);
+          if (data.progress) state.progress = data.progress;
+          if (data.roadmap) state.roadmap = data.roadmap;
+          if (Array.isArray(data.posts)) state.posts = data.posts;
+          saveLocal();
+          toast("Бекап успішно імпортовано!");
+        } catch { toast("Невірний формат JSON!", true); }
       };
-    }) : [];
-    return { doc, statusRows, roadmap, roadOl };
-  }
-
-  function renderTab(tab) {
-    if (tab === "droidian") renderDroidianTab();
-    if (tab === "posts") renderPostsTab();
-    if (tab === "export") renderExportTab();
-  }
-
-  function renderDroidianTab() {
-    const { doc, statusRows, roadmap, roadOl } = parseDroidianPost();
-    bodyEl.innerHTML = `
-      <div class="adm-row" style="justify-content:space-between">
-        <strong>Статус підсистем Droidian (Таблиця)</strong>
-        <button class="adm-btn" id="add-status">+ Додати рядок</button>
-      </div>
-      <div id="status-list" style="display:flex;flex-direction:column;gap:6px"></div>
-
-      <div class="adm-row" style="justify-content:space-between;margin-top:14px">
-        <strong>Roadmap Droidian (пункт 11)</strong>
-        <button class="adm-btn" id="add-road">+ Додати пункт</button>
-      </div>
-      <div id="road-list" style="display:flex;flex-direction:column;gap:6px"></div>
-
-      <div class="adm-row" style="margin-top:8px">
-        <button class="adm-btn primary" id="apply-droidian">✔ Застосувати зміни до Droidian</button>
-      </div>
-    `;
-
-    const sList = document.getElementById("status-list");
-    const rList = document.getElementById("road-list");
-
-    const drawStatus = () => {
-      sList.innerHTML = "";
-      statusRows.forEach((row, i) => {
-        const div = document.createElement("div");
-        div.className = "adm-item";
-        div.innerHTML = `
-          <input value="${row.feature.replace(/"/g,'"')}" data-k="feature" placeholder="Функція" style="grid-column:span 2">
-          <select data-k="status">
-            <option ${row.status==="Working"?"selected":""}>Working</option>
-            <option ${row.status==="Not Working"?"selected":""}>Not Working</option>
-            <option ${row.status==="Untested / WIP"?"selected":""}>Untested / WIP</option>
-            <option ${row.status==="Partial"?"selected":""}>Partial</option>
-          </select>
-          <input value="${row.notes.replace(/"/g,'"')}" data-k="notes" placeholder="Примітки (HTML)">
-          <button class="adm-btn danger" data-del="1">✕</button>
-        `;
-        div.querySelectorAll("input,select").forEach(el => {
-          el.oninput = () => statusRows[i][el.dataset.k] = el.value;
-        });
-        div.querySelector("[data-del]").onclick = () => { statusRows.splice(i,1); drawStatus(); };
-        sList.appendChild(div);
-      });
+      r.readAsText(f);
     };
-
-    const drawRoad = () => {
-      rList.innerHTML = "";
-      roadmap.forEach((item, i) => {
-        const div = document.createElement("div");
-        div.className = "adm-item";
-        div.innerHTML = `
-          <select data-k="prio">
-            <option value="🟥" ${item.prio==="🟥"?"selected":""}>🟥 P0</option>
-            <option value="🟧" ${item.prio==="🟧"?"selected":""}>🟧 P1</option>
-            <option value="🟨" ${item.prio==="🟨"?"selected":""}>🟨 P2</option>
-            <option value="🟩" ${item.prio==="🟩"?"selected":""}>🟩 P3</option>
-          </select>
-          <input value="${item.text.replace(/"/g,'"')}" data-k="text" placeholder="Опис задачі">
-          <input value="${item.diff}" data-k="diff" placeholder="X/10">
-          <label style="display:flex;align-items:center;gap:6px;font-size:.82rem;cursor:pointer">
-            <input type="checkbox" data-k="done" ${item.done?"checked":""}> В dev
-          </label>
-          <button class="adm-btn danger" data-del="1">✕</button>
-        `;
-        div.querySelectorAll("input,select").forEach(el => {
-          el.oninput = () => item[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value;
-        });
-        div.querySelector("[data-del]").onclick = () => { roadmap.splice(i,1); drawRoad(); };
-        rList.appendChild(div);
-      });
-    };
-
-    document.getElementById("add-status").onclick = () => {
-      statusRows.push({ feature: "New Feature", status: "Untested / WIP", notes: "" });
-      drawStatus();
-    };
-    document.getElementById("add-road").onclick = () => {
-      roadmap.push({ prio: "🟨", diff: "5/10", done: false, text: "Нова задача" });
-      drawRoad();
-    };
-    document.getElementById("apply-droidian").onclick = () => {
-      const tbody = doc.querySelector("table tbody");
-      if (tbody) {
-        tbody.innerHTML = statusRows.map(r =>
-          `<tr><td>${r.feature}</td><td><span><b>${r.status}</b></span></td><td>${r.notes}</td></tr>`
-        ).join("");
-      }
-      if (roadOl) {
-        roadOl.innerHTML = roadmap.map(r =>
-          `<li>${r.prio} <b>${r.diff}</b> ${r.done?"✅️ ":""}${r.text}</li>`
-        ).join("");
-      }
-      fullPosts[0] = doc.body.innerHTML;
-      say("✔ Droidian статус і Roadmap оновлено! Натисни «Зберегти» або «Завантажити HTML».");
-    };
-
-    drawStatus();
-    drawRoad();
-  }
-
-  function renderPostsTab() {
-    bodyEl.innerHTML = `
-      <div class="adm-row">
-        <label>Обери пост:</label>
-        <select id="adm-post-sel">${postNames.map((n,i)=>`<option value="${i}">${n}</option>`).join("")}</select>
-        <button class="adm-btn primary" id="adm-apply-post">✔ Застосувати HTML поста</button>
-      </div>
-      <textarea id="adm-post-ta"></textarea>
-    `;
-    const sel = document.getElementById("adm-post-sel");
-    const ta = document.getElementById("adm-post-ta");
-    const load = () => ta.value = fullPosts[sel.value] || "";
-    sel.onchange = load;
-    document.getElementById("adm-apply-post").onclick = () => {
-      fullPosts[sel.value] = ta.value;
-      say(`✔ Пост #${sel.value} оновлено в памʼяті!`);
-    };
-    load();
-  }
-
-  function renderExportTab() {
-    bodyEl.innerHTML = `
-      <p style="color:#a1a9b3;margin:0">
-        GitHub Pages не має бекенду, тому щоб зміни бачили <b>всі відвідувачі</b>:
-      </p>
-      <ol style="margin:0;padding-left:20px;color:#dbe1e6">
-        <li>Натисни <b>«⬇ Завантажити HTML для GitHub»</b> нижче.</li>
-        <li>Заміни старий <code>index.html</code> (або <code>zpupe.info.html</code>) у своєму репозиторії GitHub і зроби commit/push.</li>
-      </ol>
-      <div class="adm-row" style="margin-top:8px">
-        <button class="adm-btn danger" id="adm-reset-local">🗑 Скинути локальні правки (localStorage)</button>
-      </div>
-    `;
-    document.getElementById("adm-reset-local").onclick = () => {
-      localStorage.removeItem(LS_KEY);
-      say("Локальні правки очищено. Онови сторінку (F5).");
+    document.getElementById("pub-reset").onclick = () => {
+      if (!confirm("Скинути всі незбережені локальні правки?")) return;
+      localStorage.removeItem(LS_STATE);
+      location.reload();
     };
   }
 
-  document.getElementById("adm-save-local").onclick = () => {
+  // Збірка чистого index.html для експорту / GitHub Pages (без токенів і відкритої модалки)
+  function buildExportHTML() {
+    syncDroidianToPostHTML();
+    const clone = document.documentElement.cloneNode(true);
+    const ovC = clone.querySelector("#adm-ov");
+    if (ovC) ovC.classList.remove("open");
+    const contentC = clone.querySelector("#adm-content");
+    if (contentC) contentC.innerHTML = "";
+    const toastC = clone.querySelector("#adm-toast");
+    if (toastC) { toastC.className = ""; toastC.textContent = ""; }
+    const dataTag = clone.querySelector("#zpupe-admin-data");
+    if (dataTag) dataTag.textContent = JSON.stringify(state);
+
+    let html = "<!doctype html>\n" + clone.outerHTML;
+    const serialized = JSON.stringify(state.posts);
+    html = html.replace(/const fullPosts=\[[\s\S]*?\](?=\s*const projectPhotos)/, `const fullPosts=${serialized}`);
+    return html;
+  }
+
+  function saveLocal(silent = false) {
+    syncDroidianToPostHTML();
+    applyToLiveDOM();
     try {
-      localStorage.setItem(LS_KEY, JSON.stringify(fullPosts));
-      say("💾 Збережено в localStorage браузера! Онови сторінку або відкрий пост.");
-    } catch (e) {
-      say("Помилка збереження (можливо перевищено ліміт localStorage).");
+      localStorage.setItem(LS_STATE, JSON.stringify(state));
+      markDirty(false);
+      if (!silent) toast("💾 Збережено локально і застосовано!");
+    } catch {
+      toast("Перевищено ліміт localStorage — збережи через HTML!", true);
     }
-  };
+  }
 
-  document.getElementById("adm-download").onclick = () => {
-    let html = document.documentElement.outerHTML;
-    // Заміна масиву fullPosts на оновлений
-    const serialized = JSON.stringify(fullPosts);
-    html = html.replace(/const fullPosts=\[[\s\S]*?\](?=\s*const projectPhotos|\s*;|\s*\n)/, `const fullPosts=${serialized}`);
-    const blob = new Blob(["<!doctype html>\n" + html], { type: "text/html;charset=utf-8" });
+  function downloadHTML() {
+    saveLocal(true);
+    const html = buildExportHTML();
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "index.html";
     a.click();
     URL.revokeObjectURL(a.href);
-    say("⬇ Файл index.html завантажено! Залий його на GitHub Pages.");
-  };
+    toast("⬇ index.html завантажено! Залий у репозиторій.");
+  }
+
+  document.getElementById("adm-save-btn").onclick = () => saveLocal();
+  document.getElementById("adm-dl-btn").onclick = downloadHTML;
 })();
 </script>
-<!-- === END ADMIN PANEL === -->
+<!-- === END ZPUPE ADMIN PANEL v2 === -->
