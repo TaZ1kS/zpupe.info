@@ -248,7 +248,7 @@ const featureColumns=[
 ['Датчики|Sensors|Sensores',
  '+Автояскравість|Automatic brightness|Brilho automático','+Сканер відбитків|Fingerprint reader|Leitor de digitais','+GPS','+Датчик наближення|Proximity|Proximidade','+Автоповорот|Rotation|Rotação','+Сенсорний екран|Touchscreen|Tela sensível ao toque','+Пробудження подвійним дотиком|Double touch to wake|Toque duplo para ativar'],
 ['Звук|Sound|Som',
- '~Навушники|Earphones|Fones de ouvido::Вони працюють, але завжди в режимі hands-free, якщо це BT|They work, but they always stay in hands-free mode when using BT|Funcionam, mas ficam sempre no modo hands-free quando são BT','+Динамік|Loudspeaker|Alto-falante','+Мікрофон|Microphone|Microfone','+Кнопки гучності|Volume buttons|Botões de volume'],
+ '+Навушники|Earphones|Fones de ouvido','+Динамік|Loudspeaker|Alto-falante','+Мікрофон|Microphone|Microfone','+Кнопки гучності|Volume buttons|Botões de volume'],
 ['USB','-Доступ MTP|MTP access|Acesso MTP','-Доступ ADB|ADB access|Acesso ADB']
 ]]
 function checklist(){
@@ -289,7 +289,7 @@ function checklist(){
  <div class="utLegend">${states.map((s,k)=>`<button aria-pressed="${statusFilter===k}" onclick="statusFilter=statusFilter===${k}?-1:${k};render()">${marks[k]}<span><b>${t(s)} · ${counts[k]}</b><small>${t(descriptions[k])}</small></span></button>`).join('')}</div></section>
  <h3>${t('Що нового у v34|What’s new in v34|Novidades na v34')}</h3><p class="desc">${t('Усі попередні dev-функції увійшли до релізу v34: постійне сховище й дуалбут (Slot A: Android, Slot B: Droidian), Bluetooth, дзвінки 2G/3G (перевірено на Київстар), SMS, камера, GPS, ліхтарик, RTC, перемикання частоти 48–144 Гц у налаштуваннях, режим польоту та точка доступу.|All previous dev features are now in v34: persistent storage and A/B dual-boot (Slot A: Android, Slot B: Droidian), Bluetooth, 2G/3G calls (tested on Kyivstar), SMS, camera, GPS, torchlight, RTC, 48–144 Hz refresh rate selector in Settings, flight mode, and hotspot.|Todos os recursos anteriores da dev agora estão na v34: armazenamento persistente e dual-boot A/B (Slot A: Android, Slot B: Droidian), Bluetooth, chamadas 2G/3G (testado na Kyivstar), SMS, câmera, GPS, lanterna, RTC, seletor de 48–144 Hz nas configurações, modo avião e ponto de acesso.')}</p>
  ${roadmap()}
- <h3>${t('Особливості v34|Notes for v34|Notas da v34')}</h3><p class="desc">${t('Перше завантаження триває ~30–40 секунд (можливий короткий чорний екран під час ініціалізації дисплея). Перемикання назад в Android доступне в Settings → zPuPe special → A/B Switching. Мікрофон працює, а BT-навушники працюють у режимі hands-free.|First boot takes ~30–40 seconds (a brief black screen during display init is normal). Switch back to Android via Settings → zPuPe special → A/B Switching. The microphone works, while BT headphones operate in hands-free mode.|A primeira inicialização leva ~30–40 segundos (uma tela preta breve durante a inicialização da tela é normal). Volte para o Android em Settings → zPuPe special → A/B Switching. O microfone funciona, enquanto os fones BT operam no modo hands-free.')}</p><div class="actions">${link('https://github.com/TaZ1kS/droidian-kernel-berlin','Kernel · 5.4.302-moto+')}${link('https://github.com/TaZ1kS/droidian-adaptation-berlin','Halium · berlin')}</div>`
+ <h3>${t('Особливості v34|Notes for v34|Notas da v34')}</h3><p class="desc">${t('Перше завантаження триває ~30–40 секунд (можливий короткий чорний екран під час ініціалізації дисплея). Перемикання назад в Android доступне в Settings → zPuPe special → A/B Switching. Мікрофон і BT-навушники працюють.|First boot takes ~30–40 seconds (a brief black screen during display init is normal). Switch back to Android via Settings → zPuPe special → A/B Switching. The microphone and BT headphones work.|A primeira inicialização leva ~30–40 segundos (uma tela preta breve durante a inicialização da tela é normal). Volte para o Android em Settings → zPuPe special → A/B Switching. O microfone e os fones BT funcionam.')}</p><div class="actions">${link('https://github.com/TaZ1kS/droidian-kernel-berlin','Kernel · 5.4.302-moto+')}${link('https://github.com/TaZ1kS/droidian-adaptation-berlin','Halium · berlin')}</div>`
 }
 function droidianGuide(){
  return `<section class="panel guide">
@@ -343,7 +343,7 @@ function openPost(){
 function archivePanel(i){
  const shots=projectPhotos[i].slice(i===4?2:1)
  const gallery=i>=5?'':`<section class="panel"><h2>${t('Скріншоти й фото|Screenshots and photos|Capturas e fotos')}</h2><div class="shots">${shots.map((src,j)=>link(src,`<img loading="lazy" alt="${projects[i][1]} · ${j+1}" src="${src}">`)).join('')}</div></section>`
- return gallery+`<details class="panel original"><summary>${t('Оригінальний допис XDA|Original XDA post|Publicação original no XDA')} · EN</summary><p class="note">${t('Збережена версія допису zPuPe. Статуси в ній відображають стан на момент публікації й можуть відрізнятися від поточних.|Saved post by zPuPe. Statuses reflect the original publication and may differ from the current labels.|Publicação salva de zPuPe. Os estados originais podem diferir dos atuais.')}</p><div class="postBody" lang="en">${fullPosts[i]}</div></details>`
+ return gallery+`<details class="panel original"><summary>${t('Оригінальний допис XDA|Original XDA post|Publicação original no XDA')}${i===0?' · '+t('Droidian v33|Droidian v33|Droidian v33'):''} · EN</summary><p class="note">${t('Збережена версія допису zPuPe. Статуси в ній відображають стан на момент публікації й можуть відрізнятися від поточних.|Saved post by zPuPe. Statuses reflect the original publication and may differ from the current labels.|Publicação salva de zPuPe. Os estados originais podem diferir dos atuais.')}</p><div class="postBody" lang="en">${fullPosts[i]}</div></details>`
 }
 function roadmap(){
  const levels=['Критичний|Critical|Crítico','Високий|High|Alto','Бажано|Nice to have|Desejável','Низький|Low|Baixo']
@@ -351,7 +351,7 @@ function roadmap(){
  ['Система й обладнання|Core & hardware|Sistema e hardware',[
  [0,8,'Голосові дзвінки 2G/3G|Voice calls (2G/3G)|Chamadas de voz (2G/3G)','v33','Перевірено в мережі Київстар в Україні|Tested on Kyivstar in Ukraine|Testado na rede Kyivstar na Ucrânia'],
  [2,9,'Базові функції камери|Basic camera support|Funções básicas da câmera','v33','Іноді працює нестабільно|Occasional stability issues|Ainda há instabilidade ocasional'],
- [3,7,'GPS','v33'],[2,6,'Bluetooth HFP'],[2,'6–7','Сканер відбитків пальців|Fingerprint scanner|Leitor de digitais','v34'],[0,9,'Глибокий сон (repowerd)|Deep sleep (repowerd)|Suspensão profunda (repowerd)']]],
+ [3,7,'GPS','v33'],[2,6,'Bluetooth HFP','v34'],[2,'6–7','Сканер відбитків пальців|Fingerprint scanner|Leitor de digitais','v34'],[0,9,'Глибокий сон (repowerd)|Deep sleep (repowerd)|Suspensão profunda (repowerd)']]],
  ['Сховище й застосунки|Storage & apps|Armazenamento e aplicativos',[
  [0,4,'Постійне сховище й подвійне завантаження|Persistent storage and dual boot|Armazenamento persistente e dual boot','v33','root_image.img + DFE-NEO v2'],[1,6,'Waydroid','v34']]],
  ['Доопрацювання|Polish|Ajustes finais',[
