@@ -247,9 +247,9 @@ const featureColumns=[
 ['Мережа|Network|Rede',
  '+Bluetooth','+Режим польоту|Flight mode|Modo avião','+Точка доступу|Hotspot|Ponto de acesso','-NFC','+Wi-Fi'],
 ['Датчики|Sensors|Sensores',
- '-Автояскравість|Automatic brightness|Brilho automático','-Сканер відбитків|Fingerprint reader|Leitor de digitais','+GPS','-Датчик наближення|Proximity|Proximidade','-Автоповорот|Rotation|Rotação','+Сенсорний екран|Touchscreen|Tela sensível ao toque','-Пробудження подвійним дотиком|Double touch to wake|Toque duplo para ativar'],
+ '+Автояскравість|Automatic brightness|Brilho automático','+Сканер відбитків|Fingerprint reader|Leitor de digitais','+GPS','+Датчик наближення|Proximity|Proximidade','+Автоповорот|Rotation|Rotação','+Сенсорний екран|Touchscreen|Tela sensível ao toque','+Пробудження подвійним дотиком|Double touch to wake|Toque duplo para ativar'],
 ['Звук|Sound|Som',
- '+Навушники|Earphones|Fones de ouvido','+Динамік|Loudspeaker|Alto-falante','~Мікрофон|Microphone|Microfone::Не перевірено мікрофон BT-навушників|BT headphones microphone not tested|Microfone de fones BT não testado','+Кнопки гучності|Volume buttons|Botões de volume'],
+ '~Навушники|Earphones|Fones de ouvido::Вони працюють, але завжди в режимі hands-free, якщо це BT|They work, but they always stay in hands-free mode when using BT|Funcionam, mas ficam sempre no modo hands-free quando são BT','+Динамік|Loudspeaker|Alto-falante','+Мікрофон|Microphone|Microfone','+Кнопки гучності|Volume buttons|Botões de volume'],
 ['USB','-Доступ MTP|MTP access|Acesso MTP','-Доступ ADB|ADB access|Acesso ADB']
 ]]
 function checklist(){
@@ -353,19 +353,19 @@ function roadmap(){
  ['Система й обладнання|Core & hardware|Sistema e hardware',[
  [0,8,'Голосові дзвінки 2G/3G|Voice calls (2G/3G)|Chamadas de voz (2G/3G)',true,'Перевірено в мережі Київстар в Україні|Tested on Kyivstar in Ukraine|Testado na rede Kyivstar na Ucrânia'],
  [2,9,'Базові функції камери|Basic camera support|Funções básicas da câmera',true,'Іноді працює нестабільно|Occasional stability issues|Ainda há instabilidade ocasional'],
- [3,7,'GPS',true],[2,6,'Bluetooth HFP'],[2,'6–7','Сканер відбитків пальців|Fingerprint scanner|Leitor de digitais'],[0,9,'Глибокий сон (repowerd)|Deep sleep (repowerd)|Suspensão profunda (repowerd)']]],
+ [3,7,'GPS',true],[2,6,'Bluetooth HFP'],[2,'6–7','Сканер відбитків пальців|Fingerprint scanner|Leitor de digitais',true],[0,9,'Глибокий сон (repowerd)|Deep sleep (repowerd)|Suspensão profunda (repowerd)']]],
  ['Сховище й застосунки|Storage & apps|Armazenamento e aplicativos',[
- [0,4,'Постійне сховище й подвійне завантаження|Persistent storage and dual boot|Armazenamento persistente e dual boot',true,'root_image.img + DFE-NEO v2'],[1,6,'Waydroid']]],
+ [0,4,'Постійне сховище й подвійне завантаження|Persistent storage and dual boot|Armazenamento persistente e dual boot',true,'root_image.img + DFE-NEO v2'],[1,6,'Waydroid',true]]],
  ['Доопрацювання|Polish|Ajustes finais',[
- [0,3,'Датчик наближення|Proximity sensor|Sensor de proximidade'],
- [1,3,'Стандартний аудіовихід і швидший запуск звуку|Default audio routing and faster initialization|Saída de áudio padrão e inicialização mais rápida'],
- [1,2,'Автоматична синхронізація дати й часу (NTP)|Automatic date and time (NTP)|Data e hora automáticas (NTP)'],
- [2,4,'Автоповорот і автояскравість|Auto-rotation and automatic brightness|Rotação e brilho automáticos'],
+ [0,3,'Датчик наближення|Proximity sensor|Sensor de proximidade',true],
+ [1,3,'Стандартний аудіовихід і швидший запуск звуку|Default audio routing and faster initialization|Saída de áudio padrão e inicialização mais rápida',true],
+ [1,2,'Автоматична синхронізація дати й часу (NTP)|Automatic date and time (NTP)|Data e hora automáticas (NTP)',true],
+ [2,4,'Автоповорот і автояскравість|Auto-rotation and automatic brightness|Rotação e brilho automáticos',true],
  [3,2,'Вибір частоти оновлення в налаштуваннях|Refresh rate selector in Settings|Seleção da taxa de atualização nas configurações',true],
- [3,2,'Приховати зайві віртуальні аудіовиходи|Hide extra virtual audio outputs|Ocultar saídas de áudio virtuais extras']]]
+ [3,2,'Приховати зайві віртуальні аудіовиходи|Hide extra virtual audio outputs|Ocultar saídas de áudio virtuais extras',true]]]
  ]
  const dot=k=>`<i class="priority p${k}" title="${t(levels[k])}"><span class="sr">${t(levels[k])}</span></i>`
- const done=t('Увійшло до v33|Included in v33|Incluído na v33')
+ const done=t('Увійшло до релізу 34|Included in release 34|Incluído na versão 34')
  const check=icon('yes','var(--lime)')
  return `<section class="panel roadmap" id="roadmap">
  <h2>Roadmap</h2><p class="note">${t('Підготовка Droidian до щоденного використання|Towards daily use of Droidian|Preparação do Droidian para uso diário')}</p>
