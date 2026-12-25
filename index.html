@@ -349,26 +349,27 @@ function roadmap(){
  const levels=['Критичний|Critical|Crítico','Високий|High|Alto','Бажано|Nice to have|Desejável','Низький|Low|Baixo']
  const phases=[
  ['Система й обладнання|Core & hardware|Sistema e hardware',[
- [0,8,'Голосові дзвінки 2G/3G|Voice calls (2G/3G)|Chamadas de voz (2G/3G)',true,'Перевірено в мережі Київстар в Україні|Tested on Kyivstar in Ukraine|Testado na rede Kyivstar na Ucrânia'],
- [2,9,'Базові функції камери|Basic camera support|Funções básicas da câmera',true,'Іноді працює нестабільно|Occasional stability issues|Ainda há instabilidade ocasional'],
- [3,7,'GPS',true],[2,6,'Bluetooth HFP'],[2,'6–7','Сканер відбитків пальців|Fingerprint scanner|Leitor de digitais',true],[0,9,'Глибокий сон (repowerd)|Deep sleep (repowerd)|Suspensão profunda (repowerd)']]],
+ [0,8,'Голосові дзвінки 2G/3G|Voice calls (2G/3G)|Chamadas de voz (2G/3G)','v33','Перевірено в мережі Київстар в Україні|Tested on Kyivstar in Ukraine|Testado na rede Kyivstar na Ucrânia'],
+ [2,9,'Базові функції камери|Basic camera support|Funções básicas da câmera','v33','Іноді працює нестабільно|Occasional stability issues|Ainda há instabilidade ocasional'],
+ [3,7,'GPS','v33'],[2,6,'Bluetooth HFP'],[2,'6–7','Сканер відбитків пальців|Fingerprint scanner|Leitor de digitais','v34'],[0,9,'Глибокий сон (repowerd)|Deep sleep (repowerd)|Suspensão profunda (repowerd)']]],
  ['Сховище й застосунки|Storage & apps|Armazenamento e aplicativos',[
- [0,4,'Постійне сховище й подвійне завантаження|Persistent storage and dual boot|Armazenamento persistente e dual boot',true,'root_image.img + DFE-NEO v2'],[1,6,'Waydroid',true]]],
+ [0,4,'Постійне сховище й подвійне завантаження|Persistent storage and dual boot|Armazenamento persistente e dual boot','v33','root_image.img + DFE-NEO v2'],[1,6,'Waydroid','v34']]],
  ['Доопрацювання|Polish|Ajustes finais',[
- [0,3,'Датчик наближення|Proximity sensor|Sensor de proximidade',true],
- [1,3,'Стандартний аудіовихід і швидший запуск звуку|Default audio routing and faster initialization|Saída de áudio padrão e inicialização mais rápida',true],
- [1,2,'Автоматична синхронізація дати й часу (NTP)|Automatic date and time (NTP)|Data e hora automáticas (NTP)',true],
- [2,4,'Автоповорот і автояскравість|Auto-rotation and automatic brightness|Rotação e brilho automáticos',true],
- [3,2,'Вибір частоти оновлення в налаштуваннях|Refresh rate selector in Settings|Seleção da taxa de atualização nas configurações',true],
- [3,2,'Приховати зайві віртуальні аудіовиходи|Hide extra virtual audio outputs|Ocultar saídas de áudio virtuais extras',true]]]
+ [0,3,'Датчик наближення|Proximity sensor|Sensor de proximidade','v34'],
+ [1,3,'Стандартний аудіовихід і швидший запуск звуку|Default audio routing and faster initialization|Saída de áudio padrão e inicialização mais rápida','v34'],
+ [1,2,'Автоматична синхронізація дати й часу (NTP)|Automatic date and time (NTP)|Data e hora automáticas (NTP)','v34'],
+ [2,4,'Автоповорот і автояскравість|Auto-rotation and automatic brightness|Rotação e brilho automáticos','v34'],
+ [3,2,'Вибір частоти оновлення в налаштуваннях|Refresh rate selector in Settings|Seleção da taxa de atualização nas configurações','v33'],
+ [3,2,'Приховати зайві віртуальні аудіовиходи|Hide extra virtual audio outputs|Ocultar saídas de áudio virtuais extras','v34']]]
  ]
  const dot=k=>`<i class="priority p${k}" title="${t(levels[k])}"><span class="sr">${t(levels[k])}</span></i>`
- const done=t('Увійшло до v34|Included in v34|Incluído na v34')
+ const done33=t('Увійшло до v33|Included in v33|Incluído na v33')
+ const done34=t('Увійшло до v34|Included in v34|Incluído na v34')
  const check=icon('yes','var(--lime)')
  return `<section class="panel roadmap" id="roadmap">
  <h2>Roadmap</h2><p class="note">${t('Підготовка Droidian до щоденного використання|Towards daily use of Droidian|Preparação do Droidian para uso diário')}</p>
- <div class="roadKey">${levels.map((name,k)=>`<span>${dot(k)}${t(name)}</span>`).join('')}<span><b>X/10</b> ${t('Складність|Difficulty|Dificuldade')}</span><span>${check}${done}</span></div>
- ${phases.map(([name,rows],j)=>`<h3>${t('Етап|Phase|Fase')} ${j+1} · ${t(name)}</h3><ol>${rows.map(([k,score,label,rel,info])=>`<li>${dot(k)}<b>${score}/10</b><div>${t(label)}${info?`<small>${t(info)}</small>`:''}</div>${rel?`<span class="devDone" title="${done}">${check}v34</span>`:''}</li>`).join('')}</ol>`).join('')}
+ <div class="roadKey">${levels.map((name,k)=>`<span>${dot(k)}${t(name)}</span>`).join('')}<span><b>X/10</b> ${t('Складність|Difficulty|Dificuldade')}</span><span>${check}${done33}</span><span>${check}${done34}</span></div>
+ ${phases.map(([name,rows],j)=>`<h3>${t('Етап|Phase|Fase')} ${j+1} · ${t(name)}</h3><ol>${rows.map(([k,score,label,rel,info])=>`<li>${dot(k)}<b>${score}/10</b><div>${t(label)}${info?`<small>${t(info)}</small>`:''}</div>${rel?`<span class="devDone" title="${rel==='v33'?done33:done34}">${check}${rel}</span>`:''}</li>`).join('')}</ol>`).join('')}
  <p class="note">${t('Підтримка VoLTE/IMS та NFC поки не входить до планів.|VoLTE/IMS and NFC are out of scope for now.|VoLTE/IMS e NFC estão fora do escopo por enquanto.')}</p></section>`
 }
 function detail(i){
