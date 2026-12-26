@@ -239,7 +239,7 @@ const featureColumns=[
 ['Автономність|Endurance|Autonomia',
  '-24+ год роботи|24+ hours battery life|24+ horas de bateria','-7+ днів стабільної роботи|7+ days stability|7+ dias de estabilidade','-Глибокий сон|Deep sleep|Suspensão profunda'],
 ['Графіка|GPU|Gráficos',
- '+Запуск Phosh|Boot into Phosh UI|Inicialização do Phosh','+Частота до 144 Гц|Refresh rate up to 144 Hz|Atualização até 144 Hz', '~Апаратне декодування відео|Hardware video decoding|Decodificação de vídeo por hardware::Працює лише у Waydroid, перевірено в YouTube More|Works only in Waydroid, tested in YouTube More|Funciona apenas no Waydroid, testado no YouTube More'],
+ '+Запуск Phosh|Boot into Phosh UI|Inicialização do Phosh','+Частота до 144 Гц|Refresh rate up to 144 Hz|Atualização até 144 Hz', '~Апаратне декодування відео|Hardware video decoding|Decodificação de vídeo por hardware::Працює у Waydroid, перевірено в YouTube Morphe|Works in Waydroid, tested in YouTube Morphe|Funciona no Waydroid, testado no YouTube Morphe'],
 ['Інше|Misc|Outros',
  '-Патчі AppArmor|AppArmor patches|Patches do AppArmor','+Відсоток заряду|Battery percentage|Porcentagem da bateria','+Заряджання у вимкненому стані|Offline charging|Carga com aparelho desligado','+Заряджання під час роботи|Online charging|Carga com aparelho ligado','+Образ recovery|Recovery image|Imagem de recovery::Сумісність із PBRP|Compatibility with PBRP|Compatibilidade com PBRP','-Скидання налаштувань|Reset to factory defaults|Restaurar padrões de fábrica','+Годинник RTC|RTC time|Relógio RTC','+Вимкнення та перезапуск|Shutdown / Reboot|Desligar e reiniciar','-Бездротовий дисплей|Wireless external monitor|Monitor sem fio','+Waydroid','+Захист EFS|EFS protection|Proteção EFS','+Модулі ядра (11/11)|Kernel modules (11/11)|Módulos do kernel (11/11)','+Постійне сховище|Persistent storage|Armazenamento persistente']
 ],[
@@ -262,12 +262,12 @@ function checklist(){
  const rows=features.filter(s=>statusFilter<0||stateOf(s)===statusFilter).map(s=>{
  const k=stateOf(s)
  const [label,tip]=s.slice(1).split('::')
+ const isRecovery=label.includes('|Recovery image|')
  const tipText=t(tip||descriptions[k])
- if(k===2||k===3){
-   return `<p class="smsRow"><button type="button" class="smsHelp" aria-label="${t(label)}" onclick="this.focus()" onkeydown="if(event.key==='Escape'){this.blur();this.parentNode.classList.add('dismissed')}" onmouseenter="this.parentNode.classList.remove('dismissed')" onfocus="this.parentNode.classList.remove('dismissed')">${marks[k]}<span>${t(label)}</span></button><span role="tooltip" class="tipBox">${tipText}</span></p>`
+ if(k===2||k===3||isRecovery){
+   return `<p class="smsRow"><button type="button" class="smsHelp" aria-label="${t(label)}" onclick="this.focus()" onkeydown="if(event.key==='Escape'){this.blur();this.parentNode.classList.add('dismissed')}" onmouseenter="this.parentNode.classList.remove('dismissed')" onfocus="this.parentNode.classList.remove('dismissed')">${marks[k]}<span>${isRecovery?`<u>${t(label)}</u>`:t(label)}</span></button><span role="tooltip" class="tipBox">${tipText}</span></p>`
  }
- const labelText=label.includes('|Recovery image|')?`<u>${t(label)}</u>`:t(label)
- return `<p title="${tipText}">${marks[k]}<span class="sr">${t(states[k])} — </span>${labelText}</p>`
+ return `<p title="${tipText}">${marks[k]}<span class="sr">${t(states[k])} — </span>${t(label)}</p>`
  }).join('')
  return rows?`<div><h3>${t(title)}</h3>${rows}</div>`:''
  }).join('')
