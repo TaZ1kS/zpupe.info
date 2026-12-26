@@ -249,7 +249,7 @@ const featureColumns=[
  '+Автояскравість|Automatic brightness|Brilho automático','+Сканер відбитків|Fingerprint reader|Leitor de digitais','+GPS','+Датчик наближення|Proximity|Proximidade','+Автоповорот|Rotation|Rotação','+Сенсорний екран|Touchscreen|Tela sensível ao toque','+Пробудження подвійним дотиком|Double touch to wake|Toque duplo para ativar'],
 ['Звук|Sound|Som',
  '+Навушники|Earphones|Fones de ouvido','+Динамік|Loudspeaker|Alto-falante','+Мікрофон|Microphone|Microfone','+Кнопки гучності|Volume buttons|Botões de volume'],
-['USB','-Доступ MTP|MTP access|Acesso MTP','-Доступ ADB|ADB access|Acesso ADB']
+['USB','+Доступ MTP|MTP access|Acesso MTP::/home/droidian — Droidian. /home/droidian/.local/share/waydroid/data/media/0 — група android_media_rw; umask 002 у Droidian.|/home/droidian — Droidian. /home/droidian/.local/share/waydroid/data/media/0 — android_media_rw group; umask 002 in Droidian.|/home/droidian — Droidian. /home/droidian/.local/share/waydroid/data/media/0 — grupo android_media_rw; umask 002 no Droidian.','+Доступ ADB|ADB access|Acesso ADB::Прямий доступ до Waydroid|Direct access to Waydroid|Acesso direto ao Waydroid']
 ]]
 function checklist(){
  const partialIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ffbd42" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>'
@@ -263,9 +263,10 @@ function checklist(){
  const k=stateOf(s)
  const [label,tip]=s.slice(1).split('::')
  const isRecovery=label.includes('|Recovery image|')
+ const isAccess=label.includes('|MTP access|')||label.includes('|ADB access|')
  const tipText=t(tip||descriptions[k])
- if(k===2||k===3||isRecovery){
-   return `<p class="smsRow"><button type="button" class="smsHelp" aria-label="${t(label)}" onclick="this.focus()" onkeydown="if(event.key==='Escape'){this.blur();this.parentNode.classList.add('dismissed')}" onmouseenter="this.parentNode.classList.remove('dismissed')" onfocus="this.parentNode.classList.remove('dismissed')">${marks[k]}<span>${isRecovery?`<u>${t(label)}</u>`:t(label)}</span></button><span role="tooltip" class="tipBox">${tipText}</span></p>`
+ if(k===2||k===3||isRecovery||isAccess){
+   return `<p class="smsRow"><button type="button" class="smsHelp" aria-label="${t(label)}" onclick="this.focus()" onkeydown="if(event.key==='Escape'){this.blur();this.parentNode.classList.add('dismissed')}" onmouseenter="this.parentNode.classList.remove('dismissed')" onfocus="this.parentNode.classList.remove('dismissed')">${marks[k]}<span>${isRecovery||isAccess?`<u>${t(label)}</u>`:t(label)}</span></button><span role="tooltip" class="tipBox">${tipText}</span></p>`
  }
  return `<p title="${tipText}">${marks[k]}<span class="sr">${t(states[k])} — </span>${t(label)}</p>`
  }).join('')
