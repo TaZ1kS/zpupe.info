@@ -247,10 +247,10 @@ const featureColumns=[
 ['Камера|Camera|Câmera',
  '+Спалах|Camera flash|Flash','+Фото|Photo|Foto','+Відео|Video|Vídeo','+Перемикання між фронтальною й основною камерами|Switching between front and main cameras|Alternar entre as câmeras frontal e principal'],
 ['Мобільна мережа|Cellular|Rede móvel',
- '+Оператор і рівень сигналу|Carrier info, signal strength|Operadora e sinal','+Мобільні дані LTE|LTE data connection|Dados móveis LTE','+Вхідні й вихідні дзвінки 2G/3G|Incoming and outgoing calls (2G/3G)|Chamadas recebidas e feitas (2G/3G)','-VoLTE / IMS','-MMS','-Розблокування SIM за PIN|SIM PIN unlock|Desbloqueio do SIM por PIN','+SMS','+Перемикання аудіовиходу|Change audio routing|Alternar saída de áudio','+Гучність під час дзвінків|Volume control in calls|Volume nas chamadas','?Дві SIM-картки|Dual SIM functionality|Dois cartões SIM']
+ '+Оператор і рівень сигналу|Carrier info, signal strength|Operadora e sinal','+Мобільні дані LTE|LTE data connection|Dados móveis LTE','+Вхідні й вихідні дзвінки 2G/3G|Incoming and outgoing calls (2G/3G)|Chamadas recebidas e feitas (2G/3G)','-VoLTE / IMS','-MMS','-Розблокування SIM за PIN|SIM PIN unlock|Desbloqueio do SIM por PIN','+SMS','+Перемикання аудіовиходу|Change audio routing|Alternar saída de áudio','+Гучність під час дзвінків|Volume control in calls|Volume nas chamadas','-Дві SIM-картки|Dual SIM functionality|Dois cartões SIM']
 ],[
 ['Автономність|Endurance|Autonomia',
- '-24+ год роботи|24+ hours battery life|24+ horas de bateria','-7+ днів стабільної роботи|7+ days stability|7+ dias de estabilidade','-Глибокий сон|Deep sleep|Suspensão profunda'],
+ '*24+ год роботи|24+ hours battery life|24+ horas de bateria','-7+ днів стабільної роботи|7+ days stability|7+ dias de estabilidade','*Глибокий сон|Deep sleep|Suspensão profunda'],
 ['Графіка|GPU|Gráficos',
  '+Запуск Phosh|Boot into Phosh UI|Inicialização do Phosh','+Частота до 144 Гц|Refresh rate up to 144 Hz|Atualização até 144 Hz', '~Апаратне декодування відео|Hardware video decoding|Decodificação de vídeo por hardware::Працює у Waydroid, перевірено в YouTube Morphe|Works in Waydroid, tested in YouTube Morphe|Funciona no Waydroid, testado no YouTube Morphe'],
 ['Інше|Misc|Outros',
@@ -265,12 +265,14 @@ const featureColumns=[
 ['USB','+Доступ MTP|MTP access|Acesso MTP::/home/droidian — Droidian. /home/droidian/.local/share/waydroid/data/media/0 — група android_media_rw; umask 002 у Droidian.|/home/droidian — Droidian. /home/droidian/.local/share/waydroid/data/media/0 — android_media_rw group; umask 002 in Droidian.|/home/droidian — Droidian. /home/droidian/.local/share/waydroid/data/media/0 — grupo android_media_rw; umask 002 no Droidian.','+Доступ ADB|ADB access|Acesso ADB::Прямий доступ до Waydroid|Direct access to Waydroid|Acesso direto ao Waydroid']
 ]]
 function checklist(){
+ const dStates=['Працює|Working|Funciona','Немає підтримки|Not supported|Sem suporte','Частково|Partial|Parcial','Лише DEV build|DEV build only|Apenas DEV build']
  const partialIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ffbd42" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>'
- const marks=[icon('yes','#15dc48'),icon('no','#ff3955'),partialIcon,icon('unknown','#8bc8ff')]
- const stateOf=s=>'+-~?'.indexOf(s[0])
+ const helmetIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="rgba(255,210,63,.22)" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><path d="M14 6a6 6 0 0 1 6 6v3"/></svg>'
+ const marks=[icon('yes','#15dc48'),icon('no','#ff3955'),partialIcon,helmetIcon]
+ const stateOf=s=>'+-~*'.indexOf(s[0])
  const items=featureColumns.flat().flatMap(g=>g.slice(1))
- const counts=states.map((_,i)=>items.filter(s=>stateOf(s)===i).length)
- const descriptions=['Доступно у v35|Available in v35|Disponível na v35','Роботу не підтверджено|No confirmed support|Sem suporte confirmado','Працює з обмеженнями|Works with limitations|Funciona com limitações','Невідомо, чи працює|Unknown whether it works|Não se sabe se funciona']
+ const counts=dStates.map((_,i)=>items.filter(s=>stateOf(s)===i).length)
+ const descriptions=['Доступно у v35|Available in v35|Disponível na v35','Роботу не підтверджено|No confirmed support|Sem suporte confirmado','Працює з обмеженнями|Works with limitations|Funciona com limitações','Працює у DEV-збірці|Working in DEV build|Funciona na build DEV']
  const column=groups=>groups.map(([title,...features])=>{
  const rows=features.filter(s=>statusFilter<0||stateOf(s)===statusFilter).map(s=>{
  const k=stateOf(s)
@@ -281,27 +283,29 @@ function checklist(){
  if(k===2||k===3||isRecovery||isAccess){
    return `<p class="smsRow"><button type="button" class="smsHelp" aria-label="${t(label)}" onclick="this.focus()" onkeydown="if(event.key==='Escape'){this.blur();this.parentNode.classList.add('dismissed')}" onmouseenter="this.parentNode.classList.remove('dismissed')" onfocus="this.parentNode.classList.remove('dismissed')">${marks[k]}<span>${isRecovery||isAccess?`<u>${t(label)}</u>`:t(label)}</span></button><span role="tooltip" class="tipBox">${tipText}</span></p>`
  }
- return `<p title="${tipText}">${marks[k]}<span class="sr">${t(states[k])} — </span>${t(label)}</p>`
+ return `<p title="${tipText}">${marks[k]}<span class="sr">${t(dStates[k])} — </span>${t(label)}</p>`
  }).join('')
  return rows?`<div><h3>${t(title)}</h3>${rows}</div>`:''
  }).join('')
- const release=counts[0],partial=counts[2],totalReady=release+partial
+ const release=counts[0],partial=counts[2],dev=counts[3],totalReady=release+partial,totalDev=totalReady+dev
  const pct=n=>Math.round(n*100/items.length)
  const metric=(name,n,kind)=>`<div class="${kind}"><strong>${name}</strong><small>${n} / ${items.length}</small><b>${pct(n)}%</b></div>`
  return `<section class="ut">
  <h2>${t('Функції та зручність використання|Features & Usability|Recursos e usabilidade')}</h2>
  <div class="buildinfo"><span>Droidian v35</span><span>Phosh</span><span>5.4.302-moto+</span><span>Beta · Dual-Boot</span></div>
- <div class="utProgress">
+ <div class="utProgress" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
  ${metric(t('Реліз v35|Release v35|Versão v35'),release,'releaseMetric')}
  ${metric(t('З частковими|Including partial|Com parciais'),totalReady,'partialMetric')}
+ ${metric(t('З DEV build|With DEV build|Com DEV build'),totalDev,'devMetric')}
  </div>
- <div class="utBar" style="grid-template-columns:${release}fr ${partial}fr ${items.length-totalReady}fr" aria-hidden="true">
- <div class="releaseFill" title="${t(states[0])} · v35">${release}</div>
- ${partial?`<div class="partialFill" title="${t(states[2])}">+${partial}</div>`:''}
+ <div class="utBar" style="grid-template-columns:${release}fr ${partial}fr ${dev}fr ${items.length-totalDev}fr" aria-hidden="true">
+ <div class="releaseFill" title="${t(dStates[0])} · v35">${release}</div>
+ ${partial?`<div class="partialFill" title="${t(dStates[2])}">+${partial}</div>`:''}
+ ${dev?`<div class="devFill" title="${t(dStates[3])}">+${dev}</div>`:''}
  </div>
- <div class="utFilter"><span>${t('Перевірка функцій|Feature checklist|Lista de recursos')}</span><select aria-label="${t('Фільтр функцій|Feature filter|Filtrar recursos')}" onchange="statusFilter=+this.value;render()">${['Усі|All|Todos',...states].map((s,i)=>`<option value="${i-1}" ${statusFilter===i-1?'selected':''}>${t(s)} · ${i?counts[i-1]:items.length}</option>`).join('')}</select></div>
+ <div class="utFilter"><span>${t('Перевірка функцій|Feature checklist|Lista de recursos')}</span><select aria-label="${t('Фільтр функцій|Feature filter|Filtrar recursos')}" onchange="statusFilter=+this.value;render()">${['Усі|All|Todos',...dStates].map((s,i)=>`<option value="${i-1}" ${statusFilter===i-1?'selected':''}>${t(s)} · ${i?counts[i-1]:items.length}</option>`).join('')}</select></div>
  <div class="utGrid">${featureColumns.map(c=>`<div>${column(c)}</div>`).join('')}</div>
- <div class="utLegend">${states.map((s,k)=>`<button aria-pressed="${statusFilter===k}" onclick="statusFilter=statusFilter===${k}?-1:${k};render()">${marks[k]}<span><b>${t(s)} · ${counts[k]}</b><small>${t(descriptions[k])}</small></span></button>`).join('')}</div></section>
+ <div class="utLegend">${dStates.map((s,k)=>`<button aria-pressed="${statusFilter===k}" onclick="statusFilter=statusFilter===${k}?-1:${k};render()">${marks[k]}<span><b>${t(s)} · ${counts[k]}</b><small>${t(descriptions[k])}</small></span></button>`).join('')}</div></section>
  <h3>${t('Функції релізу v35|v35 Release Features|Recursos da versão v35')}</h3><p class="desc">${t('У v35 доступні функції з чек-листа нижче, зокрема постійне сховище й дуалбут (Slot A: Android, Slot B: Droidian), Bluetooth, дзвінки 2G/3G, SMS, камера, GPS, ліхтарик, RTC, вибір частоти 48–144 Гц, режим польоту та точка доступу.|v35 includes the features listed in the checklist below, including persistent storage and A/B dual-boot (Slot A: Android, Slot B: Droidian), Bluetooth, 2G/3G calls, SMS, camera, GPS, torchlight, RTC, 48–144 Hz refresh rate selection, flight mode, and hotspot.|A v35 inclui os recursos listados no checklist abaixo, incluindo armazenamento persistente e dual-boot A/B (Slot A: Android, Slot B: Droidian), Bluetooth, chamadas 2G/3G, SMS, câmera, GPS, lanterna, RTC, seleção de 48–144 Hz, modo avião e ponto de acesso.')}</p>
  ${roadmap()}
  <h3>${t('Особливості v35|Notes for v35|Notas da v35')}</h3><p class="desc">${t('Перше завантаження триває ~30–40 секунд (можливий короткий чорний екран під час ініціалізації дисплея). Перемикання назад в Android доступне в Settings → zPuPe special → A/B Switching. Мікрофон і BT-навушники працюють.|First boot takes ~30–40 seconds (a brief black screen during display init is normal). Switch back to Android via Settings → zPuPe special → A/B Switching. The microphone and BT headphones work.|A primeira inicialização leva ~30–40 segundos (uma tela preta breve durante a inicialização da tela é normal). Volte para o Android em Settings → zPuPe special → A/B Switching. O microfone e os fones BT funcionam.')}</p><div class="actions">${link('https://github.com/TaZ1kS/droidian-kernel-berlin','Kernel · 5.4.302-moto+')}${link('https://github.com/TaZ1kS/droidian-adaptation-berlin','Halium · berlin')}</div>`
