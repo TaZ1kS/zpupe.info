@@ -61,7 +61,7 @@ footer.wrap{margin-top:64px;border-top:1px solid var(--line);padding:26px 0;font
 .smsRow:not(.dismissed):is(:hover,:focus-within) .tipBox{display:block}
 .partialMetric{--swatch:#ffbd42;color:#ffcf6e}
 .partialFill{background:linear-gradient(95deg,#c98617,#ffbd42);color:#1d1404;box-shadow:inset 3px 0 #101419}
-@media(min-width:951px){.utLegend{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:951px){.utLegend{grid-template-columns:repeat(4,minmax(0,1fr))}.utLegend.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:661px) and (max-width:950px){.utLegend{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .roadmap{scroll-margin:20px}
 .roadmap .note{margin:6px 0 0}
@@ -267,7 +267,7 @@ const featureColumns=[
 function checklist(){
  const dStates=['Працює|Working|Funciona','Немає підтримки|Not supported|Sem suporte','Частково|Partial|Parcial','Лише DEV build|DEV build only|Apenas DEV build']
  const partialIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ffbd42" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>'
- const helmetIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="rgba(255,210,63,.22)" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><path d="M14 6a6 6 0 0 1 6 6v3"/></svg>'
+ const helmetIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="rgba(255,210,63,.22)" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M4 15v-3a8 8 0 0 1 16 0v3"/></svg>'
  const marks=[icon('yes','#15dc48'),icon('no','#ff3955'),partialIcon,helmetIcon]
  const stateOf=s=>'+-~*'.indexOf(s[0])
  const items=featureColumns.flat().flatMap(g=>g.slice(1))
@@ -313,45 +313,46 @@ function checklist(){
 const nuraFeatureColumns=[
 [
 ['Керування|Actors|Controles',
- '+Ручна яскравість|Manual brightness|Brilho manual','-Ліхтарик|Torchlight|Lanterna','?Вібрація|Vibration|Vibração','+Кнопка живлення|Power button|Botão de energia'],
+ '+Ручна яскравість|Manual brightness|Brilho manual','-Ліхтарик|Torchlight|Lanterna','-Вібрація|Vibration|Vibração','+Кнопка живлення|Power button|Botão de energia'],
 ['Камера|Camera|Câmera',
  '-Спалах|Camera flash|Flash','-Фото|Photo|Foto','-Відео|Video|Vídeo','-Перемикання між фронтальною й основною камерами|Switching between front and main cameras|Alternar entre as câmeras frontal e principal'],
 ['Мобільна мережа|Cellular|Rede móvel',
  '-Оператор і рівень сигналу|Carrier info, signal strength|Operadora e sinal','-Мобільні дані LTE|LTE data connection|Dados móveis LTE','-Вхідні й вихідні дзвінки 2G/3G|Incoming and outgoing calls (2G/3G)|Chamadas recebidas e feitas (2G/3G)','-VoLTE / IMS','-MMS','-Розблокування SIM за PIN|SIM PIN unlock|Desbloqueio do SIM por PIN','-SMS','-Перемикання аудіовиходу|Change audio routing|Alternar saída de áudio','-Гучність під час дзвінків|Volume control in calls|Volume nas chamadas','-Дві SIM-картки|Dual SIM functionality|Dois cartões SIM']
 ],[
 ['Автономність|Endurance|Autonomia',
- '-24+ год роботи|24+ hours battery life|24+ horas de bateria','-7+ днів стабільної роботи|7+ days stability|7+ dias de estabilidade','?Глибокий сон|Deep sleep|Suspensão profunda'],
+ '-24+ год роботи|24+ hours battery life|24+ horas de bateria','-7+ днів стабільної роботи|7+ days stability|7+ dias de estabilidade','-Глибокий сон|Deep sleep|Suspensão profunda'],
 ['Графіка|GPU|Gráficos',
- '+Запуск Phosh|Boot into Phosh UI|Inicialização do Phosh','+Частота до 144 Гц|Refresh rate up to 144 Hz|Atualização até 144 Hz','~OLED-дисплей (CSOT / Visionox)|OLED display (CSOT / Visionox)|Tela OLED (CSOT / Visionox)::CSOT NT37701 працює одразу (1080×2400 @ 144 Гц). Для Visionox NT37701 DTB готовий у дереві ядра, потрібна перепаковка й перевірка на пристрої.|CSOT NT37701 works out of the box (1080×2400 @ 144 Hz). Visionox NT37701 DTB is ready in the kernel tree, but needs repacking and live hardware testing.|CSOT NT37701 funciona direto (1080×2400 @ 144 Hz). O DTB do Visionox NT37701 está pronto na árvore do kernel, mas precisa reempacotar e testar no aparelho.','?Апаратне декодування відео|Hardware video decoding|Decodificação de vídeo por hardware'],
+ '+Запуск Phosh|Boot into Phosh UI|Inicialização do Phosh','+Частота до 144 Гц|Refresh rate up to 144 Hz|Atualização até 144 Hz','~OLED-дисплей (CSOT / Visionox)|OLED display (CSOT / Visionox)|Tela OLED (CSOT / Visionox)::CSOT NT37701 працює одразу (1080×2400 @ 144 Гц). Для Visionox NT37701 DTB готовий у дереві ядра, потрібна перепаковка й перевірка на пристрої.|CSOT NT37701 works out of the box (1080×2400 @ 144 Hz). Visionox NT37701 DTB is ready in the kernel tree, but needs repacking and live hardware testing.|CSOT NT37701 funciona direto (1080×2400 @ 144 Hz). O DTB do Visionox NT37701 está pronto na árvore do kernel, mas precisa reempacotar e testar no aparelho.','-Апаратне декодування відео|Hardware video decoding|Decodificação de vídeo por hardware'],
 ['Інше|Misc|Outros',
- '+Завантаження mainline Linux 7.2.9|Mainline Linux 7.2.9 kernel boot|Boot do kernel mainline Linux 7.2.9','+RAM-boot (Dual-Boot з Android)|RAM-boot (Dual-Boot with Android)|RAM-boot (Dual-Boot com Android)::Запуск у RAM через fastboot boot без зміни розділів Android; звичайне перезавантаження поверне Android.|Boots into RAM via fastboot boot without modifying Android partitions; a normal reboot returns to Android.|Inicia na RAM via fastboot boot sem alterar partições do Android; uma reinicialização normal volta ao Android.','+Сховище UFS 3.1 і loop-образ /data|UFS 3.1 storage & /data loop image|Armazenamento UFS 3.1 e imagem loop em /data','+Перезавантаження назад в Android|Reboot back to Android|Reiniciar de volta ao Android','?Відсоток заряду|Battery percentage|Porcentagem da bateria','?Заряджання під час роботи|Online charging|Carga com aparelho ligado','-Заряджання у вимкненому стані|Offline charging|Carga com aparelho desligado','?Годинник RTC|RTC time|Relógio RTC','-SSH-сервер у стандартному образі|Pre-installed SSH server|Servidor SSH pré-instalado::SSH-сервер не встановлено в стандартному образі Nura.|SSH server is not pre-installed in the default Nura image.|O servidor SSH não vem pré-instalado na imagem padrão do Nura.']
+ '+Завантаження mainline Linux 7.2.9|Mainline Linux 7.2.9 kernel boot|Boot do kernel mainline Linux 7.2.9','+RAM-boot (Dual-Boot з Android)|RAM-boot (Dual-Boot with Android)|RAM-boot (Dual-Boot com Android)::Запуск у RAM через fastboot boot без зміни розділів Android; звичайне перезавантаження поверне Android.|Boots into RAM via fastboot boot without modifying Android partitions; a normal reboot returns to Android.|Inicia na RAM via fastboot boot sem alterar partições do Android; uma reinicialização normal volta ao Android.','+Сховище UFS 3.1 і loop-образ /data|UFS 3.1 storage & /data loop image|Armazenamento UFS 3.1 e imagem loop em /data','+Перезавантаження назад в Android|Reboot back to Android|Reiniciar de volta ao Android','+Відсоток заряду|Battery percentage|Porcentagem da bateria','-Заряджання під час роботи|Online charging|Carga com aparelho ligado','-Заряджання у вимкненому стані|Offline charging|Carga com aparelho desligado','-Годинник RTC|RTC time|Relógio RTC','-SSH-сервер у стандартному образі|Pre-installed SSH server|Servidor SSH pré-instalado::SSH-сервер не встановлено в стандартному образі Nura.|SSH server is not pre-installed in the default Nura image.|O servidor SSH não vem pré-instalado na imagem padrão do Nura.']
 ],[
 ['Мережа|Network|Rede',
  '-Bluetooth','-Режим польоту|Flight mode|Modo avião','-Точка доступу|Hotspot|Ponto de acesso','-NFC','-Wi-Fi'],
 ['Датчики|Sensors|Sensores',
- '?Автояскравість|Automatic brightness|Brilho automático','?Сканер відбитків|Fingerprint reader|Leitor de digitais','?GPS','?Датчик наближення|Proximity|Proximidade','?Автоповорот|Rotation|Rotação','+Сенсорний екран (FTS3639)|Touchscreen (FTS3639)|Tela sensível ao toque (FTS3639)','?Пробудження подвійним дотиком|Double touch to wake|Toque duplo para ativar'],
+ '-Автояскравість|Automatic brightness|Brilho automático','-Сканер відбитків|Fingerprint reader|Leitor de digitais','-GPS','-Датчик наближення|Proximity|Proximidade','-Автоповорот|Rotation|Rotação','+Сенсорний екран (FTS3639)|Touchscreen (FTS3639)|Tela sensível ao toque (FTS3639)','-Пробудження подвійним дотиком|Double touch to wake|Toque duplo para ativar'],
 ['Звук|Sound|Som',
  '-Навушники|Earphones|Fones de ouvido','-Динамік|Loudspeaker|Alto-falante','-Мікрофон|Microphone|Microfone','+Кнопки гучності|Volume buttons|Botões de volume'],
 ['USB',
  '+Мережа USB-C NCM (Ethernet)|USB-C NCM (Ethernet) gadget|Rede USB-C NCM (Ethernet)::IP-адреса пристрою: 172.16.42.1|Device IP address: 172.16.42.1|Endereço IP do dispositivo: 172.16.42.1','+Аварійна консоль USB ACM+ECM|USB ACM+ECM fallback shell|Console de emergência USB ACM+ECM::Вбудована в initramfs (init-nura) на випадок помилки монтування rootfs.|Built into initramfs (init-nura) if rootfs mounting fails.|Integrado ao initramfs (init-nura) caso a montagem do rootfs falhe.','-Доступ MTP|MTP access|Acesso MTP']
 ]]
 function nuraChecklist(){
+ const nStates=['Працює|Working|Funciona','Немає підтримки|Not supported|Sem suporte','Частково|Partial|Parcial']
  const partialIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ffbd42" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>'
- const marks=[icon('yes','#15dc48'),icon('no','#ff3955'),partialIcon,icon('unknown','#8bc8ff')]
- const stateOf=s=>'+-~?'.indexOf(s[0])
+ const marks=[icon('yes','#15dc48'),icon('no','#ff3955'),partialIcon]
+ const stateOf=s=>'+-~'.indexOf(s[0])
  const items=nuraFeatureColumns.flat().flatMap(g=>g.slice(1))
- const counts=states.map((_,i)=>items.filter(s=>stateOf(s)===i).length)
- const descriptions=['Доступно у Pre-Alpha|Available in Pre-Alpha|Disponível na Pre-Alpha','Роботу не підтверджено|No confirmed support|Sem suporte confirmado','Працює з обмеженнями|Works with limitations|Funciona com limitações','Невідомо, чи працює|Unknown whether it works|Não se sabe se funciona']
+ const counts=nStates.map((_,i)=>items.filter(s=>stateOf(s)===i).length)
+ const descriptions=['Доступно у v1|Available in v1|Disponível na v1','Роботу не підтверджено|No confirmed support|Sem suporte confirmado','Працює з обмеженнями|Works with limitations|Funciona com limitações']
  const column=groups=>groups.map(([title,...features])=>{
  const rows=features.filter(s=>statusFilter<0||stateOf(s)===statusFilter).map(s=>{
  const k=stateOf(s)
  const [label,tip]=s.slice(1).split('::')
  const hasTip=!!tip
  const tipText=t(tip||descriptions[k])
- if(k===2||k===3||hasTip){
+ if(k===2||hasTip){
    return `<p class="smsRow"><button type="button" class="smsHelp" aria-label="${t(label)}" onclick="this.focus()" onkeydown="if(event.key==='Escape'){this.blur();this.parentNode.classList.add('dismissed')}" onmouseenter="this.parentNode.classList.remove('dismissed')" onfocus="this.parentNode.classList.remove('dismissed')">${marks[k]}<span>${hasTip&&(k===0||k===1)?`<u>${t(label)}</u>`:t(label)}</span></button><span role="tooltip" class="tipBox">${tipText}</span></p>`
  }
- return `<p title="${tipText}">${marks[k]}<span class="sr">${t(states[k])} — </span>${t(label)}</p>`
+ return `<p title="${tipText}">${marks[k]}<span class="sr">${t(nStates[k])} — </span>${t(label)}</p>`
  }).join('')
  return rows?`<div><h3>${t(title)}</h3>${rows}</div>`:''
  }).join('')
@@ -360,18 +361,18 @@ function nuraChecklist(){
  const metric=(name,n,kind)=>`<div class="${kind}"><strong>${name}</strong><small>${n} / ${items.length}</small><b>${pct(n)}%</b></div>`
  return `<section class="ut">
  <h2>${t('Функції та зручність використання|Features & Usability|Recursos e usabilidade')}</h2>
- <div class="buildinfo"><span>NuraOS Pre-Alpha</span><span>Phosh 0.59</span><span>Linux 7.2.9 Mainline</span><span>Pre-Alpha · RAM-Boot</span></div>
+ <div class="buildinfo"><span>NuraOS v1</span><span>Phosh 0.59</span><span>Linux 7.2.9 Mainline</span><span>Pre-Alpha · RAM-Boot</span></div>
  <div class="utProgress">
- ${metric(t('Реліз Pre-Alpha|Pre-Alpha release|Versão Pre-Alpha'),release,'releaseMetric')}
+ ${metric(t('Реліз v1|Release v1|Versão v1'),release,'releaseMetric')}
  ${metric(t('З частковими|Including partial|Com parciais'),totalReady,'partialMetric')}
  </div>
  <div class="utBar" style="grid-template-columns:${release}fr ${partial}fr ${items.length-totalReady}fr" aria-hidden="true">
- <div class="releaseFill" title="${t(states[0])} · Pre-Alpha">${release}</div>
- ${partial?`<div class="partialFill" title="${t(states[2])}">+${partial}</div>`:''}
+ <div class="releaseFill" title="${t(nStates[0])} · v1">${release}</div>
+ ${partial?`<div class="partialFill" title="${t(nStates[2])}">+${partial}</div>`:''}
  </div>
- <div class="utFilter"><span>${t('Перевірка функцій|Feature checklist|Lista de recursos')}</span><select aria-label="${t('Фільтр функцій|Feature filter|Filtrar recursos')}" onchange="statusFilter=+this.value;render()">${['Усі|All|Todos',...states].map((s,i)=>`<option value="${i-1}" ${statusFilter===i-1?'selected':''}>${t(s)} · ${i?counts[i-1]:items.length}</option>`).join('')}</select></div>
+ <div class="utFilter"><span>${t('Перевірка функцій|Feature checklist|Lista de recursos')}</span><select aria-label="${t('Фільтр функцій|Feature filter|Filtrar recursos')}" onchange="statusFilter=+this.value;render()">${['Усі|All|Todos',...nStates].map((s,i)=>`<option value="${i-1}" ${statusFilter===i-1?'selected':''}>${t(s)} · ${i?counts[i-1]:items.length}</option>`).join('')}</select></div>
  <div class="utGrid">${nuraFeatureColumns.map(c=>`<div>${column(c)}</div>`).join('')}</div>
- <div class="utLegend">${states.map((s,k)=>`<button aria-pressed="${statusFilter===k}" onclick="statusFilter=statusFilter===${k}?-1:${k};render()">${marks[k]}<span><b>${t(s)} · ${counts[k]}</b><small>${t(descriptions[k])}</small></span></button>`).join('')}</div></section>
+ <div class="utLegend cols3">${nStates.map((s,k)=>`<button aria-pressed="${statusFilter===k}" onclick="statusFilter=statusFilter===${k}?-1:${k};render()">${marks[k]}<span><b>${t(s)} · ${counts[k]}</b><small>${t(descriptions[k])}</small></span></button>`).join('')}</div></section>
  <div class="actions">${link('https://github.com/TaZ1kS/linux-motorola-berlin','Kernel · Linux 7.2.9')}${link('https://github.com/TaZ1kS/motorola-berlin-boot-tools','Boot tools · berlin')}</div>`
 }
 function droidianGuide(){
@@ -458,8 +459,8 @@ function roadmap(){
 }
 function detail(i){
  const [id,name,k,sub,url,palette,badge,desc]=projects[i],isDroidian=id==='droidian',isNura=id==='nura'
- const dl=isDroidian?link('https://drive.google.com/file/d/1TnvvoRzjvFtRIA_tVVAU_GUiOJ3O2Dud/view?usp=sharing',t('Завантажити|Download|Baixar')+' v35'):isNura?link('https://drive.google.com/file/d/1CBh10OhbZAh5gFDZYq6HXvhZdub4YoW8/view?usp=sharing',t('Завантажити|Download|Baixar')+' · Google Drive'):''
- return `<article class="wrap detail"><div class="crumb row"><a href="#">${t(all)}</a>${icon('next')}<a href="#android">Motorola Edge 20</a>${icon('next')}${t(types[k])}</div>${isDroidian?'':art(i)} <h1>${name}${isDroidian?' <span>v35</span>':''}</h1><p class="note">${isDroidian?badges(projects[i])+' · Debian / Phosh / Halium':sub} · Motorola Edge 20 (berlin)</p><p class="desc">${isDroidian?t('Бета-порт із постійним сховищем і A/B дуалбутом: Android залишається на слоті A, а Droidian запускається зі слота B. Для встановлення потрібне форматування /data (усі дані буде стерто), тому обов’язково зробіть резервну копію.|Beta port with persistent storage and A/B dual-boot: Android stays on Slot A, while Droidian boots from Slot B. Installation requires formatting /data (all user data will be wiped), so back up everything first.|Porte beta com armazenamento persistente e dual-boot A/B: o Android fica no Slot A e o Droidian inicia no Slot B. A instalação exige formatar /data (todos os dados serão apagados), portanto faça backup antes.'):t(desc)}</p><div class="actions">${link('https://xdaforums.com/t/'+url+'/',t('Тема на XDA|XDA thread|Tópico no XDA')+icon('out'))}${dl}<button class="jump" onclick="document.querySelector('.guide').scrollIntoView()">${t('До інструкції|View guide|Ver guia')}</button>${isDroidian?`<button class="jump" onclick="document.getElementById('roadmap').scrollIntoView()">Roadmap</button>`:''}<button class="jump" onclick="openPost()">${t('Повний допис XDA|Full XDA post|Publicação completa no XDA')}</button></div>${isDroidian?checklist():isNura?nuraChecklist():''}${isDroidian?droidianGuide():guide(i)}${archivePanel(i)}</article>`
+ const dl=isDroidian?link('https://drive.google.com/file/d/1TnvvoRzjvFtRIA_tVVAU_GUiOJ3O2Dud/view?usp=sharing',t('Завантажити|Download|Baixar')+' v35'):isNura?link('https://drive.google.com/file/d/1CBh10OhbZAh5gFDZYq6HXvhZdub4YoW8/view?usp=sharing',t('Завантажити|Download|Baixar')+' v1'):''
+ return `<article class="wrap detail"><div class="crumb row"><a href="#">${t(all)}</a>${icon('next')}<a href="#android">Motorola Edge 20</a>${icon('next')}${t(types[k])}</div>${isDroidian||isNura?'':art(i)} <h1>${name}${isDroidian?' <span>v35</span>':isNura?' <span>v1</span>':''}</h1><p class="note">${isDroidian?badges(projects[i])+' · Debian / Phosh / Halium':isNura?badges(projects[i])+' · Nura / Phosh / Mainline 7.2.9':sub} · Motorola Edge 20 (berlin)</p><p class="desc">${isDroidian?t('Бета-порт із постійним сховищем і A/B дуалбутом: Android залишається на слоті A, а Droidian запускається зі слота B. Для встановлення потрібне форматування /data (усі дані буде стерто), тому обов’язково зробіть резервну копію.|Beta port with persistent storage and A/B dual-boot: Android stays on Slot A, while Droidian boots from Slot B. Installation requires formatting /data (all user data will be wiped), so back up everything first.|Porte beta com armazenamento persistente e dual-boot A/B: o Android fica no Slot A e o Droidian inicia no Slot B. A instalação exige formatar /data (todos os dados serão apagados), portanto faça backup antes.'):t(desc)}</p><div class="actions">${link('https://xdaforums.com/t/'+url+'/',t('Тема на XDA|XDA thread|Tópico no XDA')+icon('out'))}${dl}<button class="jump" onclick="document.querySelector('.guide').scrollIntoView()">${t('До інструкції|View guide|Ver guia')}</button>${isDroidian?`<button class="jump" onclick="document.getElementById('roadmap').scrollIntoView()">Roadmap</button>`:''}<button class="jump" onclick="openPost()">${t('Повний допис XDA|Full XDA post|Publicação completa no XDA')}</button></div>${isDroidian?checklist():isNura?nuraChecklist():''}${isDroidian?droidianGuide():guide(i)}${archivePanel(i)}</article>`
 }
 function render(){
  document.documentElement.lang=langs[l]
